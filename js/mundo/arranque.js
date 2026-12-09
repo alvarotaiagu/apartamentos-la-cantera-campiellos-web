@@ -2,8 +2,9 @@
    Lo único del mundo que carga la página. Decide:
      - plan B 2D (sin WebGL2, con movimiento reducido, con ahorro de
        datos o con ?sin-3d): el paisaje dibujado, sin Three.js;
-     - 3D: después de `load` y en tiempo libre, importa escena.js.
-   El plan B se pinta siempre primero: es también el póster del 3D.
+     - 3D: en cuanto se pinta el póster (o a los 900 ms), importa escena.js.
+   El plan B se pinta siempre primero; encima, mientras carga el 3D, el póster
+   (la foto de la calleja, .mundo-poster) y el aviso «Montando el valle…».
    Si el 3D falla en cualquier punto, se queda el plan B (clase sin-3d).
    ------------------------------------------------------------------ */
 import { iniciarPlanB } from './planb.js';
@@ -64,8 +65,15 @@ else {
       })
       .catch(err => { console.warn('El 3D no ha podido cargar; se queda el plan B.', err); sin3d('error'); });
   };
-  const libre = () => ('requestIdleCallback' in window ? requestIdleCallback(arrancar, { timeout: 2500 }) : setTimeout(arrancar, 300));
-  if (document.readyState === 'complete') libre(); else addEventListener('load', libre, { once: true });
+  // Antes esperaba a `load` y al tiempo libre: varios segundos de plan B. Ahora arranca en cuanto el póster (la foto
+  // de la calleja, prioridad alta) está pintado o, como mucho, a los 900 ms: el titular y el póster ya han salido y
+  // la descarga del valle no les quita sitio.
+  let ido = false;
+  const ir = () => { if (ido) return; ido = true; requestAnimationFrame(() => setTimeout(arrancar, 0)); };
+  const poster = document.getElementById('poster-img');
+  if (!poster || poster.complete) ir();
+  else { poster.addEventListener('load', ir, { once: true }); poster.addEventListener('error', ir, { once: true }); }
+  setTimeout(ir, 900);
 }
 
 // si el navegador se queda sin contexto WebGL (móvil con poca memoria), vuelve el plan B

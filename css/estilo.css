@@ -199,6 +199,29 @@ p { margin: 0 0 1em; }
 .mundo.con-3d .mundo-lienzo { opacity: 1; }
 .mundo.con-3d .plan-b { opacity: 0; transition: opacity 1.1s ease 1s; }
 .mundo-lienzo.explorando { cursor: grab; touch-action: none; }
+/* póster del 3D: la foto de la calleja (640 px; el fichero no se amplía, lo suaviza el desenfoque) mientras el valle
+   se monta. Encima del plan B y del lienzo; se va con el mismo fundido que el plan B. Sin 3D, no sale. */
+.mundo-poster { display: none; position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+html.con-poster .mundo-poster { display: block; }
+html.sin-3d .mundo-poster, html.sin-3d .mundo-cargando { display: none; }
+.mundo-poster picture, .mundo-poster img { display: block; width: 100%; height: 100%; }
+.mundo-poster img { object-fit: cover; object-position: 62% 50%; filter: blur(3px) saturate(.92) brightness(.8); transform: scale(1.06); }
+.mundo-poster::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(75deg, rgb(15 20 27 / .62), rgb(15 20 27 / .18) 48%, rgb(15 20 27 / 0) 70%);
+}
+.mundo.con-3d .mundo-poster { opacity: 0; transition: opacity 1.1s ease 1s; }
+.mundo-cargando {
+  display: none; position: fixed; z-index: 20; right: var(--margen); bottom: 3.9rem; margin: 0;
+  align-items: center; gap: .55rem; padding: .4rem .75rem;
+  font-size: .78rem; font-weight: 500; color: var(--claro);
+  background: rgb(21 27 35 / .58); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+html.con-poster:not(.con-3d):not(.sin-3d) .mundo-cargando { display: flex; }
+html[data-zona="hoja"] .mundo-cargando, html[data-zona="lado"] .mundo-cargando { opacity: 0; }
+.mundo-cargando-punto { width: .5rem; height: .5rem; border-radius: 50%; background: var(--acento-claro); animation: cargando 1.4s ease-in-out infinite; }
+@keyframes cargando { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .mundo-cargando-punto { animation: none; } }
 /* la foto de la parada 2: el mismo hueco que la cámara del 3D (centro óptico en el centro), A SU TAMAÑO: la foto es
    de 640 px y no se amplía; alrededor sigue el 3D (o el plan B), y sus bordes se funden. La opacidad la lleva el 3D
    (--foto-3d, con la cámara ya quieta en el punto de la foto); sin 3D, la del scroll (--foto). */
@@ -590,6 +613,7 @@ html[data-zona="hoja"] .diario, html[data-zona="lado"] .diario, html.explorando 
   .cifra dd { font-size: 2.2rem; }
   .llegada-frase { margin-top: 70svh; padding: 30svh 0 38svh; }
   .hora { left: var(--margen); right: auto; bottom: auto; top: calc(var(--cab) + .4rem); font-size: .74rem; }
+  .mundo-cargando { left: var(--margen); right: auto; bottom: auto; top: calc(var(--cab) + 2.7rem); font-size: .74rem; }
   .bloque-texto::before { inset: -14% -30%; }
   .foto-pie-caja { top: calc(100svh - 9rem); }
   .marca-pre { display: none; }

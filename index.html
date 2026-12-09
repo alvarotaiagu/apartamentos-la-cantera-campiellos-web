@@ -24,7 +24,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="preload" href="fuentes/familjen-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/fuentes.css?v=1">
-<link rel="stylesheet" href="css/estilo.css?v=1">
+<link rel="stylesheet" href="css/estilo.css?v=2">
 <link rel="stylesheet" href="css/dentro.css?v=1">
 <script>
   /* Bloqueante y corto: estado antes del primer pintado. */
@@ -34,6 +34,9 @@
     // recargar a media página con el mundo fijo: siempre desde arriba (salvo #ancla)
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     if (!location.hash) window.scrollTo(0, 0);
+    // el póster del 3D (la foto de la calleja) mientras el valle se monta; sin él cuando no habrá 3D
+    var red = navigator.connection && navigator.connection.saveData;
+    if (!q.has('sin-3d') && !red && !matchMedia('(prefers-reduced-motion: reduce)').matches) h.classList.add('con-poster');
     // MANDO DE MAQUETA (no viaja al cliente): versión y color, solo con ?revision
     if (q.has('revision')) {
       h.classList.add('revision');
@@ -71,6 +74,10 @@
 <!-- ============ EL MUNDO (fijo detrás de todo; lo monta js/mundo/) ============ -->
 <div class="mundo" id="mundo">
   <div class="plan-b" id="plan-b"></div>
+  <!-- póster mientras carga el 3D: su foto desde la calleja (la misma toma que la portada 3D), a su tamaño de 640 px y
+       suavizada; se funde con el 3D cuando está listo. Sin 3D (plan B) no sale. -->
+  <div class="mundo-poster" aria-hidden="true"><picture><source type="image/webp" srcset="img/fotos/portada-640.webp"><img src="img/fotos/portada-640.jpg" width="640" height="480" alt="" fetchpriority="high" decoding="async" id="poster-img"></picture></div>
+  <p class="mundo-cargando" aria-hidden="true"><span class="mundo-cargando-punto"></span>Montando el valle en 3D…</p>
   <!-- la foto de la parada 2: el 3D pone su cámara en este mismo hueco (setViewOffset) y se funde en ella.
        El hueco tiene el aspecto de data/casa-foto.json (--fa) y el punto principal en su centro. -->
   <div class="foto-casa" id="foto-casa" aria-hidden="true">
@@ -517,7 +524,7 @@
 <script src="js/config.js?v=1"></script>
 <script src="js/main.js?v=1" defer></script>
 <script src="js/reserva.js?v=1" defer></script>
-<script type="module" src="js/mundo/arranque.js?v=1"></script>
+<script type="module" src="js/mundo/arranque.js?v=2"></script>
 <script type="module" src="js/dentro.js?v=1"></script>
 </body>
 </html>
