@@ -1,0 +1,238 @@
+{
+ "fuente": "Catastro INSPIRE (wfsBU: Building + BuildingPart), EPSG:25830, consultado 2026-12-09",
+ "refcat": "000104600UN08G",
+ "direccion": "LG CAMPIELLOS 134, 33993 Sobrescobio (Asturias) · su web: «La cantera nº 134 - Campiellos»",
+ "uso": "Ocio y Hostelería (HOTELERO), 1 unidad, 0 viviendas",
+ "construidos_m2": 188,
+ "plantas": 2,
+ "m2_por_planta": 94,
+ "anoConstruccion": 1880,
+ "anoReforma_catastro": 2008,
+ "origen": {
+  "utm30": [
+   300069.07,
+   4789473.86
+  ],
+  "lat": 43.2315711,
+  "lon": -5.4621074,
+  "cota_aprox": 532,
+  "cota_fuente": "EU-DEM 25 m (opentopodata); Mundo la afina con el MDT05"
+ },
+ "ejes": "metros desde el centroide del edificio; x al este, y arriba, z al sur (el marco de la plantilla); pares [x, z]",
+ "rumboCumbrera_grados": 59.0,
+ "nota": "Casa del medio de una hilera adosada SO–NE: las caras SO y NE son medianeras con las casas vecinas (ver «adosados»). La fachada de las fotos (galerías, dos puertas) es la que mira al SE, a la calleja de abajo, con el hórreo enfrente; la trasera (NO) da a la calle de arriba y no tiene foto.",
+ "caras": [
+  {
+   "de": [
+    6.242,
+    1.356
+   ],
+   "a": [
+    -1.938,
+    6.276
+   ],
+   "largo_m": 9.55,
+   "mira_grados": 149.0
+  },
+  {
+   "de": [
+    -1.938,
+    6.276
+   ],
+   "a": [
+    -6.548,
+    -1.294
+   ],
+   "largo_m": 8.86,
+   "mira_grados": 238.7
+  },
+  {
+   "de": [
+    -6.548,
+    -1.294
+   ],
+   "a": [
+    2.282,
+    -7.604
+   ],
+   "largo_m": 10.85,
+   "mira_grados": 324.5
+  },
+  {
+   "de": [
+    2.282,
+    -7.604
+   ],
+   "a": [
+    6.242,
+    1.356
+   ],
+   "largo_m": 9.8,
+   "mira_grados": 66.2
+  }
+ ],
+ "huella": [
+  [
+   6.242,
+   1.356
+  ],
+  [
+   -1.938,
+   6.276
+  ],
+  [
+   -6.548,
+   -1.294
+  ],
+  [
+   2.282,
+   -7.604
+  ],
+  [
+   6.242,
+   1.356
+  ]
+ ],
+ "adosados": [
+  {
+   "id": "000104500UN08G_part1",
+   "plantas": 2,
+   "poligono": [
+    [
+     3.532,
+     -4.784
+    ],
+    [
+     2.282,
+     -7.604
+    ],
+    [
+     2.402,
+     -7.694
+    ],
+    [
+     6.412,
+     -10.774
+    ],
+    [
+     7.992,
+     -8.204
+    ],
+    [
+     3.532,
+     -4.784
+    ]
+   ]
+  },
+  {
+   "id": "000104500UN08G_part4",
+   "plantas": 2,
+   "poligono": [
+    [
+     8.222,
+     0.106
+    ],
+    [
+     6.642,
+     1.116
+    ],
+    [
+     6.242,
+     1.356
+    ],
+    [
+     5.272,
+     -0.834
+    ],
+    [
+     5.562,
+     -1.044
+    ],
+    [
+     6.862,
+     -1.914
+    ],
+    [
+     8.222,
+     0.106
+    ]
+   ]
+  },
+  {
+   "id": "000104700UN08G_part1",
+   "plantas": 2,
+   "poligono": [
+    [
+     -7.248,
+     7.536
+    ],
+    [
+     -10.808,
+     1.756
+    ],
+    [
+     -6.608,
+     -1.254
+    ],
+    [
+     -6.548,
+     -1.294
+    ],
+    [
+     -2.788,
+     4.876
+    ],
+    [
+     -2.908,
+     4.936
+    ],
+    [
+     -7.248,
+     7.536
+    ]
+   ]
+  },
+  {
+   "id": "000104700UN08G_part2",
+   "plantas": 2,
+   "poligono": [
+    [
+     -2.788,
+     4.876
+    ],
+    [
+     -1.938,
+     6.276
+    ],
+    [
+     -2.058,
+     6.346
+    ],
+    [
+     -6.378,
+     8.936
+    ],
+    [
+     -6.538,
+     8.686
+    ],
+    [
+     -6.728,
+     8.386
+    ],
+    [
+     -7.248,
+     7.536
+    ],
+    [
+     -2.908,
+     4.936
+    ],
+    [
+     -2.788,
+     4.876
+    ]
+   ]
+  }
+ ]
+}

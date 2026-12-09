@@ -1,0 +1,615 @@
+/* ==================================================================
+   Apartamentos La Cantera · estilo.css · «Las galerías»
+   Un mundo fijo detrás (3D o plan B, de js/mundo/) y el contenido encima:
+   texto sobre el mundo en las paradas de paisaje; «hojas» de piedra clara
+   para leer (apartamentos, servicios) y el motor.
+   El motivo es la galería acristalada de su fachada: paños de cristal
+   entre montantes de madera miel, la fila baja y el antepecho. Sale en la
+   marca, en el selector María/Esperanza (cada botón es su galería, que se
+   enciende), en la ficha de servicios, en el foco (marco y alféizar), en
+   el alero de canecillos que remata las hojas y, encendida, en el pie.
+   Paleta MEDIDA en sus fotos (scripts/paleta-medida.py; contrastes en
+   scripts/paleta.mjs):
+     madera de las puertas, en sombra  L .50 C .07 h 64 → --acento (botón)
+     madera al sol (puertas, p50)      L .56 C .067 h 64 → --madera (montantes)
+     piedra del machón (p75) #babfb8   → la hoja, un punto más clara
+     peña caliza #5d6a72 (h 235)       → --noche y la tinta (pizarra fría)
+     cristal de la galería (cielo)     → --vidrio
+   Letra: Familjen Grotesk (autoalojada). Esquinas: 0 en todo (carpintería
+   a escuadra). Sin GSAP ni Lenis: scroll nativo.
+   ================================================================== */
+[hidden] { display: none !important; }
+
+:root {
+  --noche: #151b23;
+  --noche-2: #222a34;
+  --claro: #eef0ef;
+  --claro-suave: #b8c0c6;
+  --papel: #e9ebea;
+  --papel-2: #d9dddc;
+  --pano: #f5f6f5;                           /* el paño claro de la ficha (cristal sobre la hoja) */
+  --linea: #b3bbbd;
+  --tinta: #1b222b;
+  --tinta-suave: #4b5661;
+  --vidrio: #3c4957;                         /* cristal de noche, sin luz */
+  --vidrio-claro: #b9c6d0;                   /* cristal de día, sobre la hoja */
+  --luz: #f6cf86;                            /* la galería encendida */
+  --h: 64;                                   /* matiz de la madera de sus puertas (OKLCH) */
+  --acento: #7b5b31;
+  --acento: oklch(.5 .07 var(--h));
+  --acento-fuerte: #684b24;
+  --acento-fuerte: oklch(.44 .068 var(--h));
+  --acento-texto: #6c4f28;
+  --acento-texto: oklch(.46 .068 var(--h));
+  --acento-claro: #d9b98a;
+  --acento-claro: oklch(.8 .07 var(--h));
+  --acento-suave: #ede3d3;
+  --acento-suave: oklch(.92 .025 var(--h));
+  --madera: #93734d;
+  --madera: oklch(.57 .065 var(--h));
+  --madera-oscura: #5a4329;
+  --madera-oscura: oklch(.38 .05 var(--h));
+  --sobre-acento: #f7f5f0;
+  --foco: #ecc996;
+  --foco: oklch(.85 .075 var(--h));
+  --f: 'Familjen Grotesk', 'Familjen reserva', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --margen: clamp(1.1rem, 4vw, 3.5rem);
+  --cab: 4.25rem;
+  --fa: 1.33333;                             /* aspecto de la foto de la fachada (lo afina main.js con data/casa-foto.json) */
+  color-scheme: dark;
+}
+/* MANDO DE MAQUETA · paletas derivadas: rota el matiz de la madera con la misma luz y croma */
+.paleta-prado { --h: 140; }
+.paleta-pena { --h: 245; }
+/* /MANDO DE MAQUETA */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; background: var(--noche); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0; background: var(--noche); color: var(--claro);
+  font: 400 1.0625rem/1.6 var(--f); font-synthesis: none;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; }
+button, select, input { font: inherit; color: inherit; }
+h1, h2, h3 { margin: 0; font-weight: 600; }
+p { margin: 0 0 1em; }
+.ico { width: 1.25em; height: 1.25em; flex: none; fill: currentColor; }
+.ico .ico-capa { opacity: .3; }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* Foco con la forma del motivo: un paño de la galería con su alféizar. El marco fino (outline) y, debajo, la tabla
+   gruesa del antepecho (sombra que asoma 7 px por abajo). */
+:focus-visible {
+  outline: 2px solid var(--foco); outline-offset: 3px;
+  box-shadow: 0 9px 0 -2px var(--foco);
+}
+/* sobre la hoja clara, el foco va en la madera oscura (el claro no llega a 3:1 ahí) */
+.hoja :focus-visible, .motor :focus-visible, .cookies :focus-visible, body.pagina :focus-visible, .saltar:focus-visible { outline-color: var(--acento-texto); box-shadow: 0 9px 0 -2px var(--acento-texto); }
+.saltar { position: fixed; left: 1rem; top: -4rem; z-index: 100; background: var(--claro); color: var(--tinta); padding: .6rem 1rem; }
+.saltar:focus { top: 1rem; }
+.visual-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* «por confirmar»: se dice, sin esconderlo */
+.por-confirmar span, .por-confirmar-marca, .sello-demo span, .dentro-aviso span {
+  font-size: .82em; font-weight: 500; padding: .05em .45em; border: 1px dashed currentColor; white-space: nowrap;
+}
+
+/* ---------- la galería (el motivo): paños de cristal entre montantes de madera ----------
+   Las dos de su fachada tienen 6 columnas de cristal (tres pares) y la misma partición en filas; la derecha
+   (Esperanza, 3,33 m) es un 4 % más ancha que la izquierda (María, 3,20 m), y entre ellas va el paño de tablas
+   (1,30 m; medidas de Casa en la lámina). Tres filas altas, la fila baja y el antepecho de tablas. Todo con fondos: el color de base es el cristal, que se enciende. */
+.galeria {
+  --cols: 6; --ancho: 3.2; --m: 2px;
+  /* el mismo alto para las dos: el ancho en metros / 1,0667 (la izquierda queda 3 : 1) */
+  display: block; width: 100%; aspect-ratio: calc(var(--ancho) / 1.0667) / 1;
+  background-color: var(--vidrio);
+  background-image:
+    repeating-linear-gradient(0deg, var(--madera) 0 2px, var(--madera-oscura) 2px 3px, var(--madera) 3px 9px),
+    linear-gradient(var(--madera), var(--madera)),
+    linear-gradient(var(--madera), var(--madera)),
+    linear-gradient(var(--madera), var(--madera)),
+    repeating-linear-gradient(90deg, var(--madera) 0 var(--m), transparent 0 calc(100% / var(--cols))),
+    /* los tres pares: el poste entre par y par, más grueso */
+    repeating-linear-gradient(90deg, var(--madera) 0 calc(var(--m) * 2), transparent 0 calc(100% / 3));
+  background-size: 100% 24%, 100% calc(var(--m) * 2), 100% var(--m), 100% var(--m), 100% 100%, 100% 100%;
+  background-position: 0 100%, 0 61%, 0 20%, 0 40%, 0 0, 0 0;
+  background-repeat: no-repeat;
+  box-shadow: inset 0 0 0 calc(var(--m) * 1.5) var(--madera);
+  transition: background-color .7s ease;
+}
+.galeria--izq { --ancho: 3.2; }
+.galeria--der { --ancho: 3.33; }
+/* las dos con el hueco del paño de tablas entre ellas, en la proporción de su fachada (3,20 : 1,30 : 3,33) */
+.galerias { display: grid; grid-template-columns: 3.2fr 1.3fr 3.33fr; align-items: start; }
+.galerias .galeria--der { grid-column: 3; }
+.galerias--marca { width: 4.4rem; --m: 1px; }
+.galerias--marca .galeria { --m: 1px; background-image: linear-gradient(var(--madera), var(--madera)), linear-gradient(var(--madera), var(--madera)), linear-gradient(var(--madera), var(--madera)), linear-gradient(var(--madera), var(--madera)), repeating-linear-gradient(90deg, var(--madera) 0 1px, transparent 0 calc(100% / var(--cols))); }
+.galerias--pie { width: min(22rem, 70vw); --m: 3px; }
+.galerias--pie .galeria { --m: 3px; }
+/* el pie: las dos galerías se encienden al llegar (sin movimiento, ya encendidas) */
+.galerias--pie.encendidas .galeria, html:not(.con-movimiento) .galerias--pie .galeria { background-color: var(--luz); }
+.galerias--pie .galeria--der { transition-delay: .5s; }
+
+/* ---------- botones (rectos: carpintería a escuadra) ---------- */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: .55rem; border: 0; cursor: pointer; text-decoration: none;
+  padding: .85rem 1.35rem; font-weight: 600; font-size: 1rem; line-height: 1.1; white-space: nowrap;
+  transition: background-color .25s, color .25s, transform .15s;
+}
+.boton:active { transform: translateY(1px); }
+.boton--acento { background: var(--acento); color: var(--sobre-acento); }
+.boton--acento:hover { background: var(--acento-fuerte); }
+.boton--claro { background: rgb(238 240 239 / .94); color: var(--tinta); }
+.boton--claro:hover { background: var(--claro); }
+
+/* ==================================================================
+   CABECERA y MENÚ
+   ================================================================== */
+.cabecera {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 40; height: var(--cab);
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0 var(--margen); color: var(--claro);
+  transition: background-color .35s, box-shadow .35s;
+}
+.cabecera.fija { background: rgb(21 27 35 / .66); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 1px 0 rgb(238 240 239 / .08); }
+.marca { display: flex; align-items: center; gap: .7rem; text-decoration: none; line-height: 1; }
+.marca-texto { display: grid; }
+.marca-pre { font-size: .68rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--claro-suave); }
+.marca-nombre { font-size: 1.45rem; font-weight: 700; letter-spacing: -.015em; margin-top: .14rem; }
+.menu ol { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: clamp(.9rem, 1.8vw, 1.8rem); }
+.menu a { text-decoration: none; font-size: .95rem; font-weight: 500; }
+.menu a:not(.boton) { padding: .4rem 0; background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size .3s; }
+.menu a:not(.boton):hover, .menu a[aria-current="true"] { background-size: 100% 2px; }
+.menu-boton { display: none; }
+@media (max-width: 1020px) {
+  .menu-boton {
+    display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border: 0;
+    background: rgb(238 240 239 / .14); cursor: pointer; position: relative; z-index: 2;
+  }
+  .menu-raya, .menu-raya::before { display: block; width: 1.2rem; height: 2px; background: currentColor; transition: transform .3s; }
+  .menu-raya { position: relative; transform: translateY(-3px); }
+  .menu-raya::before { content: ''; position: absolute; top: 6px; }
+  .menu-boton[aria-expanded="true"] .menu-raya { transform: rotate(45deg); }
+  .menu-boton[aria-expanded="true"] .menu-raya::before { transform: translateY(-6px) rotate(-90deg); }
+  .menu {
+    position: fixed; top: 0; left: 0; right: 0; height: 100dvh; z-index: 1;
+    background: var(--noche); padding: 6.5rem var(--margen) 2rem;
+    transform: translateY(-100%); visibility: hidden; transition: transform .5s cubic-bezier(.7, 0, .2, 1), visibility 0s .5s;
+  }
+  .menu.abierto { transform: none; visibility: visible; transition: transform .5s cubic-bezier(.7, 0, .2, 1); }
+  .menu ol { flex-direction: column; align-items: flex-start; gap: 1.1rem; }
+  .menu a:not(.boton) { font-size: 2.3rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.05; }
+  .menu-reservar { margin-top: 1rem; }
+}
+
+/* ==================================================================
+   EL MUNDO (lo pinta js/mundo/; aquí solo la caja, la foto y el velo)
+   ================================================================== */
+.mundo {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100lvh; z-index: 0; overflow: clip;
+  background: linear-gradient(#2b3a52, #8293a3 62%, #3a3f3c);
+}
+.plan-b, .plan-b svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.plan-b { pointer-events: none; }
+.mundo-lienzo { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.1s ease; }
+.mundo.con-3d .mundo-lienzo { opacity: 1; }
+.mundo.con-3d .plan-b { opacity: 0; transition: opacity 1.1s ease 1s; }
+.mundo-lienzo.explorando { cursor: grab; touch-action: none; }
+/* la foto de la parada 2: el mismo hueco que la cámara del 3D (centro óptico en el centro), A SU TAMAÑO: la foto es
+   de 640 px y no se amplía; alrededor sigue el 3D (o el plan B), y sus bordes se funden. La opacidad la lleva el 3D
+   (--foto-3d, con la cámara ya quieta en el punto de la foto); sin 3D, la del scroll (--foto). */
+.foto-casa { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; opacity: var(--foto-3d, var(--foto, 0)); }
+.foto-hueco {
+  position: relative; width: min(100vw, 640px); aspect-ratio: var(--fa);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(transparent, #000 7%, #000 93%, transparent);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+.foto-hueco picture, .foto-hueco img { display: block; width: 100%; height: 100%; }
+.foto-hueco img { object-fit: cover; }
+.mundo-velo {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgb(15 20 27 / .4), rgb(15 20 27 / 0) 22%, rgb(15 20 27 / 0) 60%, rgb(15 20 27 / .5));
+}
+html.explorando .mundo { z-index: 30; }
+html.explorando main, html.explorando .pie, html.explorando .hora, html.explorando .cabecera { opacity: 0; pointer-events: none; transition: opacity .4s; }
+
+/* el rótulo de la hora (lo rellena arranque.js) */
+.hora {
+  position: fixed; z-index: 20; right: var(--margen); bottom: 1.1rem; margin: 0;
+  display: flex; gap: .7rem; align-items: center; padding: .45rem .8rem;
+  font-size: .8rem; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--claro);
+  background: rgb(21 27 35 / .58); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+.hora:empty, .hora:not(:has(span:not(:empty))) { display: none; }
+.hora-hora { font-weight: 700; }
+.hora span:not(:empty) + span:not(:empty)::before { content: '·'; margin-right: .7rem; opacity: .6; }
+html[data-zona="hoja"] .hora, html[data-zona="lado"] .hora { opacity: 0; transition: opacity .3s; }
+
+.explorar { position: fixed; z-index: 35; left: var(--margen); bottom: 1.1rem; display: flex; gap: .6rem; align-items: center; }
+html[data-zona="hoja"] .explorar-abrir, html:not(.con-3d) .explorar { display: none; }
+.explorar-barra { display: flex; gap: .8rem; align-items: center; padding: .45rem .5rem .45rem 1rem; background: rgb(21 27 35 / .78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.explorar-barra p { margin: 0; font-size: .85rem; }
+html.explorando .explorar-abrir { display: none; }
+@media (max-width: 640px) { .explorar-barra p { display: none; } }
+
+/* ==================================================================
+   CONTENIDO
+   ================================================================== */
+main { position: relative; z-index: 2; overflow-x: clip; }   /* clip, no hidden: no rompe los sticky */
+.punto { position: absolute; top: 0; left: 0; width: 1px; height: 1px; pointer-events: none; }
+.punto--fin { top: auto; bottom: 0; }
+.parada { position: relative; }
+.titular { font-size: clamp(2.1rem, 4.4vw, 3.8rem); font-weight: 650; line-height: 1.02; letter-spacing: -.025em; margin-bottom: 1.2rem; text-wrap: balance; }
+.nota { font-size: .88rem; }
+
+/* texto sobre el mundo: un velo local, no una tarjeta */
+.bloque-texto { position: relative; isolation: isolate; max-width: 34rem; text-shadow: 0 1px 18px rgb(15 20 27 / .45); }
+.bloque-texto::before {
+  content: ''; position: absolute; z-index: -1; inset: -18% -40% -18% -45%; pointer-events: none;
+  background: radial-gradient(closest-side, rgb(15 20 27 / .66), rgb(15 20 27 / .36) 55%, rgb(15 20 27 / 0));
+}
+.bloque-texto p { color: #eceeed; }
+
+/* 0 · portada: el nombre en la columna izquierda, abajo; la casa, a la derecha (la encuadra Mundo) */
+.parada--llegada { padding: 0 var(--margen); }
+.llegada-entrada {
+  min-height: 100svh; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end;
+  padding: 7rem 0 clamp(3rem, 10svh, 6.5rem); max-width: min(36rem, 40vw); position: relative; isolation: isolate;
+}
+.llegada-entrada::before {
+  content: ''; position: absolute; z-index: -1; left: -60%; right: -25%; bottom: -8%; height: 80%; pointer-events: none;
+  background: radial-gradient(ellipse at 35% 72%, rgb(15 20 27 / .66), rgb(15 20 27 / 0) 66%);
+}
+.hero-lugar { margin: 0 0 1rem; font-size: .8rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--claro-suave); }
+.hero-nombre { margin: 0 0 1.3rem; line-height: .9; text-shadow: 0 2px 40px rgb(15 20 27 / .5); }
+.hero-pre { display: block; font-size: clamp(1.2rem, 2.2vw, 1.75rem); font-weight: 500; letter-spacing: -.005em; margin-bottom: .5rem; color: #e4e7e6; }
+.hero-c { display: block; font-size: clamp(3.4rem, 7.2vw, 7rem); font-weight: 700; letter-spacing: -.045em; padding-bottom: .06em; }
+.entradilla { font-size: clamp(1.08rem, 1.5vw, 1.25rem); max-width: 26rem; color: #f2f3f2; margin-bottom: 1.6rem; text-shadow: 0 1px 16px rgb(15 20 27 / .6); }
+/* 1 · cómo llegar. El margen de arriba es el vuelo de la portada a la toma alta: sin él, la cámara corre demasiado */
+.llegada-frase { margin: 80svh auto 0 0; padding: 32svh 0 40svh; max-width: 32rem; }
+.tramos { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: .8rem 2.2rem; margin: 1.6rem 0 0; }
+.tramos div { display: grid; align-content: start; }
+.tramos dt { order: 2; font-size: .84rem; color: var(--claro-suave); max-width: 9rem; line-height: 1.35; margin-top: .3rem; }
+.tramos dd { margin: 0; font-size: clamp(2.2rem, 3.2vw, 2.9rem); font-weight: 700; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.tramos dd small, .cifra dd small { font-size: .42em; font-weight: 600; letter-spacing: 0; margin-left: .15em; }
+
+/* 1→2 · la casa · 4 · el entorno: bloques fijados mientras la cámara se mueve */
+.parada--casa { height: 280svh; }
+.parada--entorno { height: 240svh; }
+.pegado { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; padding: 5rem var(--margen) 4rem; }
+.parada--casa .bloque-texto { margin-right: auto; }
+.parada--entorno .bloque-texto { margin-left: auto; max-width: 31rem; }
+.cifras { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 1.2rem 2rem; margin: 1.6rem 0 1.2rem; }
+.cifra { display: grid; align-content: start; }
+.cifra dt { order: 2; font-size: .84rem; color: var(--claro-suave); }
+.cifra dd { margin: 0; font-size: clamp(2.3rem, 3.4vw, 3.1rem); font-weight: 700; letter-spacing: -.035em; line-height: 1; font-variant-numeric: tabular-nums; }
+.cifra--anio dd { color: var(--acento-claro); }
+/* el alzado de Casa (plan B): la fachada SE entera, apaisada */
+.casa-fachada { margin-top: 1.4rem; color: var(--claro); width: 100%; max-width: 34rem; }
+.fachada-svg { display: block; width: 100%; height: auto; }
+.fachada-trazo path { stroke-dasharray: 1; stroke-dashoffset: 0; opacity: calc(var(--trazo, 0)); transition: opacity .6s; }
+.fachada-tanda { opacity: 0; transform: translateY(-18px); transition: opacity .45s, transform .55s cubic-bezier(.3, 1.4, .5, 1); }
+.fachada-tanda.puesta { opacity: 1; transform: none; }
+
+/* 2 · la foto: el mundo se queda quieto en la cámara de la foto; abajo, el pie */
+.parada--foto { height: 170svh; }
+.foto-pie-caja { position: sticky; top: calc(100svh - 7.5rem); padding: 0 var(--margen); display: flex; justify-content: center; }
+.foto-pie {
+  margin: 0; max-width: 40rem; padding: .8rem 1.1rem; text-align: center; font-size: 1rem;
+  background: rgb(21 27 35 / .74); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.foto-pie strong { font-weight: 700; font-size: 1.15em; margin-right: .3em; }
+
+/* 4 · estaciones, rutas a pie y distancias */
+.estaciones { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0 .8rem; }
+.estaciones button {
+  border: 1px solid rgb(238 240 239 / .5); background: rgb(21 27 35 / .35);
+  padding: .5rem .95rem; cursor: pointer; font-size: .95rem; font-weight: 500; transition: background-color .25s, color .25s;
+}
+.estaciones button[aria-pressed="true"] { background: var(--claro); color: var(--tinta); border-color: var(--claro); }
+.estacion-sol { min-height: 1.6em; font-size: .95rem; font-variant-numeric: tabular-nums; }
+.cerca-tit { margin: 1.3rem 0 .4rem; font-size: 1rem; font-weight: 650; }
+.a-pie { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; font-size: .97rem; }
+.a-pie li { display: flex; gap: .6rem; align-items: flex-start; }
+.a-pie .ico { color: var(--acento-claro); margin-top: .15rem; }
+.cerca { list-style: none; margin: 0 0 .6rem; padding: 0; }
+.cerca li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem 1rem; padding: .42rem 0; border-top: 1px solid rgb(238 240 239 / .2); font-size: .97rem; }
+.cerca-cuanto { font-weight: 600; white-space: nowrap; color: var(--claro); font-variant-numeric: tabular-nums; }
+.cerca-cuanto small { font-weight: 400; color: var(--claro-suave); margin-left: .35em; }
+.bloque-texto .nota { color: var(--claro-suave); }
+
+/* ---------- las hojas: piedra clara encima del mundo, rematada por el alero de canecillos ---------- */
+.hoja { color: var(--tinta); }
+.hoja-dentro { background: var(--papel); padding: clamp(2.6rem, 6vw, 5rem) var(--margen) clamp(3rem, 7vw, 6rem); position: relative; }
+.hoja-dentro::before {
+  /* el alero: la tabla de madera y, debajo, las cabezas de los canecillos (como en su fachada) */
+  content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 26px; pointer-events: none;
+  background:
+    linear-gradient(var(--madera-oscura), var(--madera-oscura)) 0 0 / 100% 9px no-repeat,
+    linear-gradient(var(--madera), var(--madera)) 0 9px / 100% 3px no-repeat,
+    repeating-linear-gradient(90deg, var(--madera-oscura) 0 11px, transparent 11px 52px) 0 12px / 100% 14px no-repeat;
+}
+.parada--apartamentos { margin-top: 26svh; }
+.hoja-cabeza { max-width: 50rem; margin-bottom: 2rem; position: relative; }
+.hoja-entradilla { font-size: clamp(1.1rem, 1.6vw, 1.27rem); max-width: 42rem; }
+.por-confirmar { font-size: .92rem; color: var(--tinta-suave); }
+.hoja .por-confirmar span, .hoja .por-confirmar-marca { color: var(--acento-texto); }
+
+/* 3 · el selector: la fachada en pequeño. Dos galerías de 6 columnas (la derecha un 4 % más ancha) con el paño de
+   tablas entre ellas, en la proporción de su fachada. */
+.aptos { display: grid; grid-template-columns: 3.2fr 1.3fr 3.33fr; align-items: start; max-width: 46rem; margin: 0 0 .9rem; }
+.apto {
+  display: grid; gap: .25rem; justify-items: start; text-align: left; padding: 0 0 .7rem; border: 0; background: none; cursor: pointer;
+  color: var(--tinta); border-bottom: 3px solid transparent; transition: border-color .3s;
+}
+.apto .galeria { --m: 3px; background-color: var(--vidrio-claro); margin-bottom: .55rem; }
+.apto[aria-pressed="true"] .galeria { background-color: var(--luz); }
+.apto[aria-pressed="true"] { border-bottom-color: var(--acento); }
+.apto:hover .galeria { background-color: color-mix(in srgb, var(--luz) 45%, var(--vidrio-claro)); }
+.apto[aria-pressed="true"]:hover .galeria { background-color: var(--luz); }
+.apto-nombre { font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 650; letter-spacing: -.025em; line-height: 1; }
+.apto-lado { font-size: .84rem; color: var(--tinta-suave); line-height: 1.3; }
+.apto[aria-pressed="true"] .apto-nombre { color: var(--acento-texto); }
+.aptos-tablas {
+  /* el mismo alto que las galerías: 1,30 / (3,20 / 3) */
+  display: block; aspect-ratio: 1.219 / 1;
+  background: repeating-linear-gradient(0deg, var(--madera) 0 7px, var(--madera-oscura) 7px 8px);
+  box-shadow: inset 0 0 0 1px var(--madera-oscura);
+}
+.aptos-nota { margin-bottom: 2.4rem; }
+
+/* 3 · «La casa por dentro» (Casa: js/dentro.js y css/dentro.css). Aquí solo el sitio en la hoja. */
+.dentro { margin: 0 0 clamp(2.6rem, 6vw, 4.5rem); }
+.dentro[hidden] { display: none; }
+
+/* 3 · las estancias: índice fijo que marca la que se ve + fotos sin marco a su tamaño (nunca más de 640 px) */
+.fotos-nota { font-size: .9rem; color: var(--tinta-suave); max-width: 46rem; margin-bottom: 1.6rem; }
+.estancias { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); }
+.estancias-indice { position: sticky; top: calc(var(--cab) + 1.5rem); align-self: start; }
+.estancias-indice ol { list-style: none; margin: 0; padding: 0; }
+.estancias-indice a {
+  display: block; padding: .55rem 0 .55rem .9rem; text-decoration: none; color: var(--tinta-suave); font-weight: 500;
+  border-left: 3px solid var(--linea); transition: color .25s, border-color .25s;
+}
+.estancias-indice a:hover { color: var(--tinta); }
+.estancias-indice a.es-actual { color: var(--tinta); border-left-color: var(--acento); }
+.estancia { padding-bottom: clamp(2.6rem, 6vw, 4.5rem); scroll-margin-top: calc(var(--cab) + 1.5rem); }
+.estancia header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1rem; margin-bottom: .5rem; }
+.estancia h3 { font-size: clamp(1.6rem, 2.8vw, 2.25rem); font-weight: 650; letter-spacing: -.025em; line-height: 1.05; }
+.estancia-tipo { margin: 0; font-size: .9rem; font-weight: 500; color: var(--tinta-suave); }
+.estancia > p { max-width: 40rem; color: var(--tinta-suave); }
+/* las fotos, como paños de una galería: entre ellas, el montante de madera (versión Galerías) */
+.fotos {
+  --cols: 3; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 5px; margin-top: 1.1rem;
+  max-width: calc(var(--cols) * 640px + 10px); padding: 5px; background: var(--madera);
+}
+.foto { margin: 0; min-width: 0; }
+.foto-abrir { display: block; width: 100%; padding: 0; border: 0; background: var(--papel-2); cursor: zoom-in; position: relative; }
+.foto img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.foto-lupa { position: absolute; right: .6rem; bottom: .6rem; width: 2.1rem; height: 2.1rem; padding: .45rem; background: rgb(21 27 35 / .72); color: var(--claro); opacity: 0; transition: opacity .25s; }
+.foto-abrir:hover .foto-lupa, .foto-abrir:focus-visible .foto-lupa { opacity: 1; }
+.foto-abrir:focus-visible { outline-offset: -5px; }
+/* las fotos se encienden como los paños: del cristal oscuro a la foto (solo con movimiento) */
+html.con-movimiento .foto img { opacity: 0; transition: opacity .9s ease; }
+html.con-movimiento .foto:nth-child(3n+2) img { transition-delay: .12s; }
+html.con-movimiento .foto:nth-child(3n) img { transition-delay: .24s; }
+html.con-movimiento .foto.puesta img { opacity: 1; }
+@media (max-width: 760px) {
+  .estancias { grid-template-columns: minmax(0, 1fr); }
+  .estancias-indice { position: sticky; top: var(--cab); z-index: 3; background: var(--papel); margin: 0 calc(-1 * var(--margen)); padding: .3rem var(--margen); overflow-x: auto; scrollbar-width: none; }
+  .estancias-indice ol { display: flex; gap: 1.1rem; white-space: nowrap; }
+  .estancias-indice a { border: 0; padding: .6rem 0; }
+  .estancias-indice a.es-actual { box-shadow: inset 0 -3px 0 var(--acento); }
+  .fotos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fotos[data-n="1"] { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* 5 · servicios: hoja a un lado, la calleja al otro */
+.parada--servicios { padding-top: 70svh; }
+.hoja--lado .hoja-dentro { max-width: 52rem; margin-left: auto; }
+/* la ficha como una galería: paños grandes (cifras), la fila de paños pequeños en tres pares (servicios) y el antepecho */
+.ficha { background: var(--madera); padding: 5px; display: grid; gap: 5px; margin-bottom: 2.2rem; }
+.ficha::after { content: ''; display: block; height: 1.4rem; margin: 0 -5px -5px; background: repeating-linear-gradient(0deg, var(--madera) 0 5px, var(--madera-oscura) 5px 6px); }
+.ficha-cifras { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin: 0; }
+.ficha-cifras div { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: .5rem; align-items: end; background: var(--pano); padding: 1rem 1rem .9rem; }
+.ficha-cifras dd { grid-row: 1; grid-column: 1; margin: 0; font-size: clamp(2.7rem, 5vw, 4rem); font-weight: 700; letter-spacing: -.04em; line-height: .9; color: var(--acento-texto); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ficha-cifras .ico { grid-row: 1; grid-column: 2; justify-self: end; width: 1.6rem; height: 1.6rem; color: var(--tinta-suave); margin-bottom: .2rem; }
+.ficha-cifras dt { grid-row: 2; grid-column: 1 / -1; font-size: .88rem; font-weight: 500; color: var(--tinta-suave); margin-top: .35rem; }
+.servicios { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.servicios li { display: flex; gap: .75rem; align-items: flex-start; padding: .9rem .95rem 1rem; background: var(--pano); }
+.servicios .ico { width: 1.6rem; height: 1.6rem; color: var(--acento-texto); }
+.servicios b { display: block; font-weight: 650; font-size: 1rem; line-height: 1.25; }
+.servicios span { display: block; font-size: .9rem; color: var(--tinta-suave); line-height: 1.4; margin-top: .15rem; }
+.ficha .camas, .ficha .ficha-falta { margin: 0; padding: .8rem 1rem; background: var(--pano); font-size: .94rem; color: var(--tinta-suave); }
+.hoja .camas .por-confirmar-marca, .hoja .ficha-falta .por-confirmar-marca { color: var(--acento-texto); }
+.normas h3 { font-size: 1.55rem; font-weight: 650; letter-spacing: -.02em; margin-bottom: .8rem; }
+.normas dl { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 1.4rem; border-top: 2px solid var(--tinta); }
+.normas div { padding: .6rem 0 .75rem; }
+.normas dt { font-size: .82rem; font-weight: 500; color: var(--tinta-suave); }
+.normas dd { margin: .1rem 0 0; font-size: .97rem; font-weight: 500; }
+@media (max-width: 900px) {
+  .ficha-cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .servicios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .normas dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .servicios { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* 5→6 · opiniones, en la calleja por la tarde */
+.parada--opiniones { padding: 48svh var(--margen) 20svh; }
+.opiniones-dentro { max-width: 40rem; }
+.cita { margin: 0 0 1.8rem; }
+.cita blockquote { margin: 0; }
+.cita p { margin: 0; font-size: clamp(1.12rem, 1.6vw, 1.32rem); line-height: 1.45; }
+.cita figcaption { margin-top: .55rem; font-weight: 650; }
+.cita figcaption span { font-weight: 400; color: var(--claro-suave); margin-left: .45em; }
+.enlace-fuera { display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; text-underline-offset: .2em; }
+.enlace-fuera .ico { width: 1em; height: 1em; }
+
+/* 6 · reservar, de noche */
+.parada--reservar { padding: 40svh var(--margen) 10svh; }
+.reservar-dentro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 32rem); gap: clamp(2rem, 5vw, 5rem); align-items: start; max-width: 76rem; margin: 0 auto; }
+.contacto { font-style: normal; display: grid; gap: .45rem; margin: 1.4rem 0; }
+.contacto a, .contacto-linea { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; }
+.contacto a { font-size: 1.55rem; font-weight: 650; letter-spacing: -.02em; }
+.contacto a.contacto-fijo { font-size: 1.15rem; font-weight: 600; }
+.contacto a.contacto-correo { font-size: 1rem; font-weight: 500; letter-spacing: 0; overflow-wrap: anywhere; }
+.contacto a:hover { text-decoration: underline; text-underline-offset: .15em; }
+.contacto .ico { color: var(--acento-claro); }
+.contacto-linea { font-size: .98rem; color: #eceeed; }
+.contacto-nota { color: var(--claro-suave); }
+.mapa { margin-top: 1.2rem; }
+.mapa iframe { width: 100%; height: 300px; border: 0; display: block; }
+.mapa-nota { font-size: .82rem; margin-top: .6rem; color: var(--claro-suave) !important; }
+.motor { background: var(--papel); color: var(--tinta); padding: 1.5rem; box-shadow: 0 30px 80px rgb(8 11 15 / .45); position: relative; }
+.motor h3 { font-size: 1.8rem; font-weight: 650; letter-spacing: -.025em; margin-bottom: .6rem; }
+.sello-demo { font-size: .88rem; margin-bottom: 1rem; padding: .7rem .85rem; border-left: 4px solid var(--acento); background: var(--acento-suave); color: var(--tinta); }
+.sello-demo span { color: var(--acento-texto); }
+.motor-aptos { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: 1rem; }
+.motor-aptos button { border: 1px solid var(--tinta-suave); background: transparent; padding: .45rem .8rem; cursor: pointer; font-size: .92rem; font-weight: 500; color: var(--tinta); }
+.motor-aptos button[aria-pressed="true"] { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
+.motor-aptos button:disabled { opacity: .4; cursor: not-allowed; }
+.cal-cabeza { display: flex; align-items: center; justify-content: space-between; margin-bottom: .5rem; }
+.cal-cabeza p { margin: 0; font-weight: 650; text-transform: capitalize; }
+.cal-nav { width: 2.5rem; height: 2.5rem; border: 1px solid var(--linea); background: transparent; cursor: pointer; display: grid; place-items: center; color: var(--tinta); }
+.cal-nav:disabled { opacity: .35; cursor: default; }
+.cal-rejilla { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+.cal-sem { font-size: .74rem; font-weight: 500; line-height: 2; text-align: center; color: var(--tinta-suave); text-transform: uppercase; }
+.cal-dia {
+  aspect-ratio: 1; border: 0; background: transparent; cursor: pointer; font-size: .95rem; font-variant-numeric: tabular-nums;
+  display: grid; place-items: center; position: relative; color: var(--tinta);
+}
+.cal-dia:hover:not(:disabled) { background: var(--papel-2); }
+.cal-dia.es-alta::after { content: ''; position: absolute; bottom: 5px; width: 10px; height: 2px; background: var(--acento-texto); }
+.cal-dia.es-uno { box-shadow: inset 0 0 0 1px var(--linea); }
+.cal-dia.es-ocupado { color: #5f6a72; text-decoration: line-through; cursor: not-allowed; background: repeating-linear-gradient(-45deg, transparent 0 4px, rgb(75 86 97 / .15) 4px 6px); }
+.cal-dia.es-pasado { color: #5f6a72; opacity: 1; cursor: not-allowed; }
+.cal-dia.es-tramo { background: var(--acento-suave); }
+.cal-dia.es-entrada, .cal-dia.es-salida { background: var(--acento); color: var(--sobre-acento); }
+.cal-vacio { aspect-ratio: 1; }
+.cal-leyenda { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .82rem; color: var(--tinta-suave); margin: .6rem 0 0; }
+.motor-pie { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .9rem 1rem; margin-top: 1rem; }
+.motor-personas { font-size: .95rem; font-weight: 500; }
+.motor-pie select { justify-self: end; font: inherit; padding: .5rem .7rem; border: 1px solid var(--tinta-suave); background: #f7f8f7; color: var(--tinta); min-width: 11rem; }
+.motor-tarifa { grid-column: 1 / -1; margin: 0; padding: .6rem .8rem .7rem; border: 1px solid var(--linea); display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; }
+.motor-tarifa legend { padding: 0 .3rem; font-size: .85rem; font-weight: 500; color: var(--tinta-suave); }
+.motor-tarifa label { display: inline-flex; gap: .45rem; align-items: center; font-size: .95rem; cursor: pointer; }
+.motor-tarifa input { accent-color: var(--acento); width: 1.05rem; height: 1.05rem; margin: 0; }
+.motor-resumen, .motor-llamar, .enlace-motor, .motor-supuestos { grid-column: 1 / -1; }
+.motor-resumen { border-top: 1px solid var(--linea); padding-top: .8rem; font-size: .95rem; }
+.motor-resumen p { margin: 0 0 .3rem; }
+.motor-total { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.1rem; }
+.precio-ejemplo { white-space: nowrap; }
+.motor-total .precio-ejemplo::after { content: ' (tarifa de su web)'; font-weight: 400; font-size: .82rem; color: var(--tinta-suave); }
+.motor-llamar { justify-self: stretch; }
+.enlace-motor { color: var(--acento-texto); font-weight: 600; text-underline-offset: .2em; justify-self: start; }
+.motor-supuestos { font-size: .8rem; color: var(--tinta-suave); margin: 0; }
+@media (max-width: 920px) { .reservar-dentro { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- pie: de noche, las dos galerías encendidas ---------- */
+.pie { position: relative; z-index: 2; padding: 38svh var(--margen) 2.4rem; overflow-x: clip; }
+.pie-dentro { max-width: 76rem; margin: 0 auto; }
+.pie-cierre { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 2rem 3rem; margin-bottom: 2.6rem; }
+.pie-frase { font-size: clamp(2.4rem, 5.6vw, 4.8rem); font-weight: 700; letter-spacing: -.04em; line-height: .95; max-width: 11em; margin: 0; text-shadow: 0 2px 30px rgb(15 20 27 / .6); }
+.pie-cols { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.4rem 3rem; padding-top: 1.2rem; border-top: 1px solid rgb(238 240 239 / .2); }
+.pie-marca { font-size: 1.25rem; font-weight: 700; letter-spacing: -.02em; margin-bottom: .3rem; }
+.pie-cols p { font-size: .95rem; color: var(--claro-suave); }
+.pie-legal { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; align-content: start; font-size: .95rem; }
+.pie-fuentes, .pie-propuesta { font-size: .84rem; color: var(--claro-suave); max-width: 56rem; }
+
+/* ---------- visor (las fotos, a su tamaño: nunca más anchas que el original) ---------- */
+.visor { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(11 15 20 / .97); color: var(--claro); }
+.visor::backdrop { background: rgb(11 15 20 / .8); }
+.visor[open] { display: grid; place-items: center; }
+.visor-figura { margin: 0; display: grid; justify-items: center; gap: .7rem; padding: 3.6rem 4.4rem 3rem; max-width: 100%; max-height: 100%; }
+.visor-figura img { max-width: min(100%, var(--nat, 640px)); max-height: calc(100dvh - 9rem); width: auto; height: auto; object-fit: contain; }
+.visor-figura figcaption { font-size: .92rem; color: var(--claro-suave); text-align: center; max-width: 42rem; }
+.visor-cuenta { position: absolute; top: 1.1rem; left: 1.2rem; margin: 0; font-size: .9rem; font-variant-numeric: tabular-nums; pointer-events: none; }
+.visor-boton { position: absolute; width: 3rem; height: 3rem; border: 0; background: rgb(238 240 239 / .1); color: var(--claro); cursor: pointer; display: grid; place-items: center; }
+.visor-boton:hover { background: rgb(238 240 239 / .2); }
+.visor-ant { left: .8rem; top: 50%; transform: translateY(-50%); }
+.visor-sig { right: .8rem; top: 50%; transform: translateY(-50%); }
+.visor-cerrar { top: .7rem; right: .8rem; }
+@media (max-width: 640px) {
+  .visor-figura { padding: 3.6rem .5rem 4.6rem; }
+  .visor-ant, .visor-sig { top: auto; bottom: .8rem; transform: none; }
+}
+
+/* ---------- cookies ---------- */
+.cookies { position: fixed; z-index: 60; left: var(--margen); right: var(--margen); bottom: 1rem; max-width: 42rem; margin: 0 auto; gap: 1rem; align-items: center; padding: 1rem 1.1rem; background: var(--papel); color: var(--tinta); box-shadow: 0 20px 60px rgb(8 11 15 / .45); font-size: .92rem; }
+.cookies:not([hidden]) { display: flex; }
+.cookies p { margin: 0; }
+.cookies a { color: var(--acento-texto); }
+@media (max-width: 560px) { .cookies:not([hidden]) { flex-direction: column; align-items: stretch; } }
+
+/* ---------- MANDO DE MAQUETA (no viaja al cliente) ---------- */
+.mando { position: fixed; z-index: 55; left: var(--margen); bottom: 1rem; padding: .6rem .7rem; background: rgb(21 27 35 / .88); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: .82rem; display: grid; gap: .3rem; }
+.mando-tit { margin: 0; font-size: .72rem; font-weight: 500; color: var(--claro-suave); }
+.mando-fila { display: flex; gap: .3rem; }
+.mando button { border: 1px solid rgb(238 240 239 / .35); background: transparent; padding: .3rem .65rem; cursor: pointer; }
+.mando button[aria-pressed="true"] { background: var(--claro); color: var(--tinta); }
+html.cookies-abiertas .mando { display: none; }
+html.revision .explorar { bottom: 9rem; }
+/* VERSION SOBRIA: sin carpintería (ni alero, ni montantes, ni ficha en galería); añade la tira de datos del recorrido */
+.diario { display: none; }
+html.sobria .diario {
+  display: flex; position: fixed; z-index: 20; left: 50%; top: calc(var(--cab) + .6rem); transform: translateX(-50%); margin: 0; gap: .9rem;
+  padding: .4rem .9rem; font-size: .82rem; font-weight: 500; font-variant-numeric: tabular-nums; background: rgb(21 27 35 / .66); color: var(--claro); white-space: nowrap;
+}
+html.sobria .diario span:not(:empty) + span:not(:empty)::before { content: '·'; margin-right: .9rem; opacity: .6; }
+html.sobria .hoja-dentro::before { background: var(--madera-oscura); height: 4px; }
+html.sobria .bloque-texto::before { background: radial-gradient(closest-side, rgb(15 20 27 / .82), rgb(15 20 27 / .54) 60%, rgb(15 20 27 / 0)); }
+html.sobria .fotos { background: none; padding: 0; gap: 8px; }
+html.sobria .ficha { background: none; padding: 0; gap: 1.4rem; }
+html.sobria .ficha::after { display: none; }
+html.sobria .ficha-cifras { gap: 1rem; border-top: 2px solid var(--tinta); padding-top: 1rem; }
+html.sobria .ficha-cifras div, html.sobria .servicios li, html.sobria .ficha .camas, html.sobria .ficha .ficha-falta { background: none; padding: 0; }
+html.sobria .servicios { gap: 1.2rem 1.6rem; }
+html[data-zona="hoja"] .diario, html[data-zona="lado"] .diario, html.explorando .diario { opacity: 0; }
+@media (max-width: 760px) { html.sobria .diario { top: calc(var(--cab) + 2.8rem); font-size: .74rem; } }
+/* /VERSION SOBRIA */
+/* /MANDO DE MAQUETA */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+}
+@media (max-width: 760px) {
+  .pegado { align-items: flex-end; padding-bottom: 5rem; }
+  .parada--entorno .bloque-texto, .parada--casa .bloque-texto { margin: 0; max-width: none; }
+  .llegada-entrada { max-width: none; padding-bottom: clamp(2.5rem, 8svh, 4rem); }
+  .tramos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem 1rem; }
+  .tramos dd { font-size: 2rem; }
+  .cifras { grid-template-columns: repeat(2, auto); gap: .9rem 1.6rem; margin: 1.1rem 0 .8rem; }
+  .cifra dd { font-size: 2.2rem; }
+  .llegada-frase { margin-top: 70svh; padding: 30svh 0 38svh; }
+  .hora { left: var(--margen); right: auto; bottom: auto; top: calc(var(--cab) + .4rem); font-size: .74rem; }
+  .bloque-texto::before { inset: -14% -30%; }
+  .foto-pie-caja { top: calc(100svh - 9rem); }
+  .marca-pre { display: none; }
+  .apto-lado { font-size: .76rem; }
+}
+
+/* ---------- páginas sueltas (legales y 404) ---------- */
+body.pagina { background: var(--papel); color: var(--tinta); color-scheme: light; }
+.pagina-cabeza { padding: 1.2rem var(--margen); background: var(--noche); color: var(--claro); }
+.pagina-cabeza .marca { color: var(--claro); width: max-content; }
+.pagina-texto { max-width: 44rem; margin: 0 auto; padding: 3rem var(--margen) 4rem; }
+.pagina-texto h1 { font-size: clamp(2.3rem, 6vw, 3.4rem); font-weight: 700; letter-spacing: -.035em; line-height: 1; margin-bottom: 1.4rem; }
+.pagina-texto h2 { font-size: 1.5rem; font-weight: 650; letter-spacing: -.02em; margin: 2rem 0 .6rem; }
+.pagina-texto a:not(.boton) { color: var(--acento-texto); }
+.pagina-texto code { font-size: .9em; background: var(--papel-2); padding: .05em .3em; }
+.pagina-texto .por-confirmar-marca { color: var(--acento-texto); }
+.tabla { width: 100%; border-collapse: collapse; font-size: .92rem; margin: 1rem 0 1.5rem; }
+.tabla th, .tabla td { text-align: left; padding: .5rem .4rem; border-bottom: 1px solid var(--linea); vertical-align: top; }
+.pagina-pie { border-top: 1px solid var(--linea); padding: 1.6rem var(--margen); font-size: .9rem; color: var(--tinta-suave); }
+.pagina-pie a { color: var(--acento-texto); }
+.pagina-404 .galerias { width: min(16rem, 60vw); margin: 0 0 2rem; }
+.pagina-404 .galeria { --m: 3px; background-color: var(--vidrio-claro); }
+@media (max-width: 560px) { .tabla { display: block; overflow-x: auto; } }

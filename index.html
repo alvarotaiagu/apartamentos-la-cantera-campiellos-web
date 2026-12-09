@@ -1,0 +1,523 @@
+<!doctype html>
+<!--
+  Apartamentos La Cantera (Campiellos, Sobrescobio, Asturias). PROPUESTA de web, sin publicar: no la ha encargado el
+  negocio. Datos de sus fichas públicas (ref/DATOS-CANTERA.md); lo que falta, «por confirmar» (PENDIENTES.md).
+  El mundo 3D (js/mundo/): la portada enseña su casa, la de las dos galerías; luego «Cómo llegar» (la AS-117 y la SC-1
+  que sube de Rioseco), la casa que se levanta y el fundido con su foto. Relieve y ortofoto del IGN (CC BY 4.0),
+  edificios del Catastro, carreteras de OpenStreetMap. Concepto «Las galerías»: ver README.md.
+-->
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apartamentos La Cantera · Campiellos, Sobrescobio</title>
+<meta name="description" content="Dos dúplex, María y Esperanza, en una casa de piedra de 1880 con dos galerías de madera, en Campiellos (Sobrescobio, Parque Natural de Redes). Hasta 10 personas.">
+<meta name="theme-color" content="#161c24">
+<meta property="og:title" content="Apartamentos La Cantera · Campiellos, Sobrescobio">
+<meta property="og:description" content="Dos dúplex en una casa de piedra de 1880 con dos galerías de madera, en el Parque Natural de Redes.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<link rel="preload" href="fuentes/familjen-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fuentes.css?v=1">
+<link rel="stylesheet" href="css/estilo.css?v=1">
+<link rel="stylesheet" href="css/dentro.css?v=1">
+<script>
+  /* Bloqueante y corto: estado antes del primer pintado. */
+  (function () {
+    var h = document.documentElement, q = new URLSearchParams(location.search);
+    h.classList.remove('sin-js'); h.classList.add('js');
+    // recargar a media página con el mundo fijo: siempre desde arriba (salvo #ancla)
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (!location.hash) window.scrollTo(0, 0);
+    // MANDO DE MAQUETA (no viaja al cliente): versión y color, solo con ?revision
+    if (q.has('revision')) {
+      h.classList.add('revision');
+      try {
+        if (localStorage.getItem('cantera-densidad') === 'sobria') h.classList.add('sobria');
+        var p = localStorage.getItem('cantera-paleta'); if (p === 'prado' || p === 'pena') h.classList.add('paleta-' + p);
+      } catch (e) {}
+    }
+    // /MANDO DE MAQUETA
+  })();
+</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<!-- ============ CABECERA ============ -->
+<header class="cabecera" id="cabecera">
+  <a class="marca" href="#llegada" aria-label="Apartamentos La Cantera, al principio">
+    <span class="galerias galerias--marca" aria-hidden="true"><span class="galeria galeria--izq"></span><span class="galeria galeria--der"></span></span>
+    <span class="marca-texto"><span class="marca-pre">Apartamentos</span><span class="marca-nombre">La Cantera</span></span>
+  </a>
+  <button class="menu-boton" id="menu-boton" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-raya"></span><span class="visual-oculto">Menú</span></button>
+  <nav class="menu" id="menu" aria-label="El recorrido">
+    <ol>
+      <li><a href="#como-llegar">Cómo llegar</a></li>
+      <li><a href="#casa">La casa</a></li>
+      <li><a href="#apartamentos">María y Esperanza</a></li>
+      <li><a href="#entorno">El entorno</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li class="menu-reservar"><a href="#reservar" class="boton boton--acento">Ver fechas</a></li>
+    </ol>
+  </nav>
+</header>
+
+<!-- ============ EL MUNDO (fijo detrás de todo; lo monta js/mundo/) ============ -->
+<div class="mundo" id="mundo">
+  <div class="plan-b" id="plan-b"></div>
+  <!-- la foto de la parada 2: el 3D pone su cámara en este mismo hueco (setViewOffset) y se funde en ella.
+       El hueco tiene el aspecto de data/casa-foto.json (--fa) y el punto principal en su centro. -->
+  <div class="foto-casa" id="foto-casa" aria-hidden="true">
+    <div class="foto-hueco">
+<!-- FACHADA -->
+<picture><source type="image/avif" data-srcset="img/fotos/fachada-320.avif 320w, img/fotos/fachada-640.avif 640w" sizes="(min-width: 640px) 640px, 100vw"><source type="image/webp" data-srcset="img/fotos/fachada-320.webp 320w, img/fotos/fachada-640.webp 640w" sizes="(min-width: 640px) 640px, 100vw"><img data-ancho="640" data-alto="480" data-src="img/fotos/fachada-640.jpg" data-srcset="img/fotos/fachada-320.jpg 320w, img/fotos/fachada-640.jpg 640w" sizes="(min-width: 640px) 640px, 100vw" width="640" height="480" alt="" decoding="async"></picture>
+<!-- /FACHADA -->
+    </div>
+  </div>
+  <div class="mundo-velo" aria-hidden="true"></div>
+</div>
+
+<!-- la hora del recorrido: el sol y la luna de verdad, de hoy, en Campiellos (la rellena js/mundo/arranque.js) -->
+<p class="hora" id="hora" aria-hidden="true"><span class="hora-dia"></span><span class="hora-hora"></span><span class="hora-cielo"></span></p>
+
+<!-- exploración libre: solo tras el botón (en el móvil no roba el scroll) -->
+<div class="explorar" id="explorar" hidden>
+  <button class="boton boton--claro explorar-abrir" id="explorar-abrir" type="button">
+    <svg class="ico" width="18" height="18" aria-hidden="true" focusable="false"><use href="#i-monte"/></svg>
+    Explorar el valle
+  </button>
+  <div class="explorar-barra" id="explorar-barra" hidden>
+    <p>Arrastra para girar; pellizca o usa la rueda para acercarte</p>
+    <button class="boton boton--acento" id="explorar-cerrar" type="button">Volver al recorrido</button>
+  </div>
+</div>
+
+<main id="contenido">
+
+  <!-- ============ 0 · PORTADA (su casa, desde la calleja) · 1 · CÓMO LLEGAR ============ -->
+  <!-- El título va en la columna izquierda (como mucho el 40 % del ancho en escritorio): la casa, corrida a la derecha
+       (acuerdo con Mundo en PENDIENTES.md, «Para Mundo»). En vertical, el título abajo y la casa arriba. -->
+  <section class="parada parada--llegada" id="llegada" aria-labelledby="llegada-tit">
+    <i class="punto" data-parada="0" aria-hidden="true"></i>
+    <div class="llegada-entrada">
+      <p class="hero-lugar">Campiellos · Sobrescobio · Asturias</p>
+      <h1 class="hero-nombre" id="llegada-tit"><span class="hero-pre">Apartamentos rurales</span> <span class="hero-c">La Cantera</span></h1>
+      <p class="entradilla">Dos dúplex, María y Esperanza, en una casa de piedra de 1880 con dos galerías de madera.</p>
+      <a class="boton boton--acento" href="#reservar">Ver fechas</a>
+    </div>
+    <!-- distancias de OSRM (ref/raw/osrm-*.json y data/distancias.json); la SC-1 y la AS-117, de OpenStreetMap, son las
+         mismas que dibuja el 3D en la parada 1 -->
+    <div class="llegada-frase bloque-texto" id="como-llegar">
+      <i class="punto" data-parada="1" aria-hidden="true"></i>
+      <h2 class="titular">Cómo llegar.</h2>
+      <p>Por el valle del Nalón, la AS-117 pasa junto al embalse de Rioseco. En Rioseco sale a la izquierda la SC-1, la carretera local que sube a Campiellos. La casa está en La Cantera, el barrio alto del pueblo.</p>
+      <dl class="tramos">
+        <div><dt>desde Rioseco, por la SC-1</dt><dd>1,6<small>km</small></dd></div>
+        <div><dt>desde Pola de Laviana, unos 15 min</dt><dd>12,7<small>km</small></dd></div>
+        <div><dt>desde Oviedo, en coche</dt><dd>47<small>min</small></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ 1→2 · LA CASA (se levanta: piedra, galerías, alero) ============ -->
+  <section class="parada parada--casa" id="casa" aria-labelledby="casa-tit">
+    <div class="pegado">
+      <div class="bloque-texto">
+        <h2 class="titular" id="casa-tit">Una casa de 1880 con dos galerías.</h2>
+        <p>Era una casa con cuadra de más de cien años. Luisa María la ha restaurado: piedra vista, galerías acristaladas y puertas y ventanas de madera. Dentro hay dos dúplex con los nombres de las antiguas dueñas, María y Esperanza.</p>
+        <dl class="cifras">
+          <div class="cifra cifra--anio"><dt>el año de la casa</dt><dd><span data-dato="anio">1880</span></dd></div>
+          <div class="cifra"><dt>dúplex</dt><dd>2</dd></div>
+          <div class="cifra"><dt>plazas en total</dt><dd><span data-dato="plazasTotal">10</span></dd></div>
+          <div class="cifra"><dt>construidos</dt><dd>188<small>m²</small></dd></div>
+        </dl>
+        <p class="nota">Según el Catastro: dos plantas de 94 m² y una fachada de 9,55 metros, en medio de una hilera de casas.</p>
+        <div class="casa-fachada" data-fachada hidden></div>
+      </div>
+      <i class="punto" data-parada="2" data-en=".96" aria-hidden="true"></i>
+    </div>
+  </section>
+
+  <!-- ============ 2 · LA FOTO (el 3D se funde en la foto real) ============ -->
+  <section class="parada parada--foto" id="foto" aria-label="La fachada, en su foto">
+    <i class="punto" data-parada="2" aria-hidden="true"></i>
+    <div class="foto-pie-caja">
+      <p class="foto-pie"><strong>Así es, de verdad.</strong> La fachada en una foto de 2009: las dos puertas de cuadra y, arriba, las dos galerías.</p>
+    </div>
+    <i class="punto punto--fin" data-parada="2" aria-hidden="true"></i>
+  </section>
+
+  <!-- ============ 3 · MARÍA Y ESPERANZA (una hoja tapa el mundo) ============ -->
+  <section class="parada parada--apartamentos hoja" id="apartamentos" aria-labelledby="apartamentos-tit">
+    <div class="hoja-dentro">
+      <header class="hoja-cabeza">
+        <i class="punto" data-parada="3" aria-hidden="true"></i>
+        <h2 class="titular" id="apartamentos-tit">María y Esperanza.</h2>
+        <p class="hoja-entradilla">Dos dúplex con lo mismo y de distinto color. Abajo, el salón con la cocina, la estufa de leña y un aseo con lavadora; arriba, el dormitorio de matrimonio tras la galería, otro de dos camas y el baño.</p>
+      </header>
+
+      <!-- El selector: la fachada en pequeño. Cada botón es su galería (las dos de 6 columnas; María, la de la izquierda;
+           Esperanza, la de la derecha, un 4 % más ancha) y se enciende al elegirla. Manda en la galería de fotos y en «La casa por dentro»
+           (evento cantera:apto, CANTERA.estado.apto). Qué mitad es cada una: deducido de las fotos. -->
+      <div class="aptos" role="group" aria-label="Elige el apartamento">
+        <button class="apto" type="button" data-apto="maria" aria-pressed="true">
+          <span class="galeria galeria--izq" aria-hidden="true"></span>
+          <span class="apto-nombre">María</span>
+          <span class="apto-lado">La mitad izquierda, con la galería de la izquierda</span>
+        </button>
+        <span class="aptos-tablas" aria-hidden="true"></span>
+        <button class="apto" type="button" data-apto="esperanza" aria-pressed="false">
+          <span class="galeria galeria--der" aria-hidden="true"></span>
+          <span class="apto-nombre">Esperanza</span>
+          <span class="apto-lado">La mitad derecha, con la galería de la derecha</span>
+        </button>
+      </div>
+      <p class="por-confirmar aptos-nota">Qué mitad de la casa es cada una sale de sus fotos (la puerta y la ventana de cada salón): <span>por confirmar</span>.</p>
+
+      <!-- La casa por dentro (js/dentro.js + data/casa-abierta.json + css/dentro.css, de Casa): esquema 3D SIN PLANO.
+           Sin WebGL o sin JS no sale y queda la galería. -->
+      <figure class="dentro" id="dentro" aria-labelledby="dentro-tit" hidden>
+        <div class="dentro-cabeza">
+          <h3 class="dentro-tit" id="dentro-tit">La casa por dentro</h3>
+          <p class="dentro-aviso"><strong>Esquema orientativo hecho con sus fotos, sin plano.</strong> Lo real: el contorno del Catastro, las dos plantas y los huecos de la fachada. Dónde cae cada escalera, el aseo y el baño: <span>por confirmar</span>.</p>
+        </div>
+        <div class="dentro-lienzo" data-dentro>
+          <div class="dentro-rotulos"></div>
+        </div>
+        <figcaption class="dentro-pie">Toca una estancia para ver sus fotos. Arrastra a los lados para girar la casa.</figcaption>
+      </figure>
+
+      <p class="fotos-nota">Fotos de su web, hechas en 2009. Por confirmar que todo sigue igual: una opinión de 2019 ya habla de una televisión de pantalla plana.</p>
+      <div class="estancias" id="estancias">
+        <nav class="estancias-indice" aria-label="Estancias">
+          <ol>
+            <li><a href="#e-maria-baja" data-estancia="baja">Salón y cocina</a></li>
+            <li><a href="#e-maria-matrimonio" data-estancia="matrimonio">Dormitorio de matrimonio</a></li>
+            <li><a href="#e-maria-dos-camas" data-estancia="dos-camas">Dormitorio de dos camas</a></li>
+            <li><a href="#e-maria-bano" data-estancia="bano">Baño</a></li>
+            <li><a href="#e-fuera" data-estancia="fuera">Fuera</a></li>
+          </ol>
+        </nav>
+        <div class="estancias-lista">
+          <div class="apto-panel" data-apto-panel="maria" id="panel-maria">
+            <article class="estancia" id="e-maria-baja" data-estancia-de="baja">
+              <header><h3>Salón y cocina</h3><p class="estancia-tipo">María · planta baja</p></header>
+              <p>Un solo espacio con suelo de barro y paredes naranjas: cocina en L, mesa de comedor, sofá-cama, televisión y la estufa de leña de hierro. De aquí sube la escalera de madera. El aseo, con la lavadora, está abajo.</p>
+            <!-- fotos:maria-baja -->
+            <div class="fotos" data-n="6" style="--cols:3"><figure class="foto"><button class="foto-abrir" type="button" data-foto="maria-1" aria-label="Ampliar: María, planta baja: la estufa de leña de hierro, la mesa de comedor y, al fondo, la cocina de madera clara; paredes naranjas y suelo de barro"><picture><source type="image/avif" srcset="img/fotos/maria-1-320.avif 320w, img/fotos/maria-1-640.avif 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><source type="image/webp" srcset="img/fotos/maria-1-320.webp 320w, img/fotos/maria-1-640.webp 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><img src="img/fotos/maria-1-640.jpg" srcset="img/fotos/maria-1-320.jpg 320w, img/fotos/maria-1-640.jpg 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw" width="640" height="480" alt="María, planta baja: la estufa de leña de hierro, la mesa de comedor y, al fondo, la cocina de madera clara; paredes naranjas y suelo de barro" loading="lazy" decoding="async"></picture><svg class="ico foto-lupa" aria-hidden="true" focusable="false"><use href="#i-ampliar"/></svg></button></figure><figure class="foto"><button class="foto-abrir" type="button" data-foto="maria-2" aria-label="Ampliar: María: la mesa de comedor, el sofá-cama y la escalera de madera que sube a los dormitorios"><picture><source type="image/avif" srcset="img/fotos/maria-2-320.avif 320w, img/fotos/maria-2-640.avif 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><source type="image/webp" srcset="img/fotos/maria-2-320.webp 320w, img/fotos/maria-2-640.webp 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><img src="img/fotos/maria-2-640.jpg" srcset="img/fotos/maria-2-320.jpg 320w, img/fotos/maria-2-640.jpg 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw" width="640" height="480" alt="María: la mesa de comedor, el sofá-cama y la escalera de madera que sube a los dormitorios" loading="lazy" decoding="async"></picture><svg class="ico foto-lupa" aria-hidden="true" focusable="false"><use href="#i-ampliar"/></svg></button></figure><figure class="foto"><button class="foto-abrir" type="button" data-foto="maria-4" aria-label="Ampliar: María: la cocina en L, con microondas, frigorífico y horno, y la mesa con un tapete"><picture><source type="image/avif" srcset="img/fotos/maria-4-320.avif 320w, img/fotos/maria-4-640.avif 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><source type="image/webp" srcset="img/fotos/maria-4-320.webp 320w, img/fotos/maria-4-640.webp 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><img src="img/fotos/maria-4-640.jpg" srcset="img/fotos/maria-4-320.jpg 320w, img/fotos/maria-4-640.jpg 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw" width="640" height="480" alt="María: la cocina en L, con microondas, frigorífico y horno, y la mesa con un tapete" loading="lazy" decoding="async"></picture><svg class="ico foto-lupa" aria-hidden="true" focusable="false"><use href="#i-ampliar"/></svg></button></figure><figure class="foto"><button class="foto-abrir" type="button" data-foto="maria-5" aria-label="Ampliar: María: el salón con el sofá-cama, la mesa y, al fondo, la puerta de la calle y la ventana"><picture><source type="image/avif" srcset="img/fotos/maria-5-320.avif 320w, img/fotos/maria-5-640.avif 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><source type="image/webp" srcset="img/fotos/maria-5-320.webp 320w, img/fotos/maria-5-640.webp 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><img src="img/fotos/maria-5-640.jpg" srcset="img/fotos/maria-5-320.jpg 320w, img/fotos/maria-5-640.jpg 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw" width="640" height="480" alt="María: el salón con el sofá-cama, la mesa y, al fondo, la puerta de la calle y la ventana" loading="lazy" decoding="async"></picture><svg class="ico foto-lupa" aria-hidden="true" focusable="false"><use href="#i-ampliar"/></svg></button></figure><figure class="foto"><button class="foto-abrir" type="button" data-foto="maria-3" aria-label="Ampliar: María: la escalera de madera con balaustres torneados"><picture><source type="image/avif" srcset="img/fotos/maria-3-320.avif 320w, img/fotos/maria-3-640.avif 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><source type="image/webp" srcset="img/fotos/maria-3-320.webp 320w, img/fotos/maria-3-640.webp 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><img src="img/fotos/maria-3-640.jpg" srcset="img/fotos/maria-3-320.jpg 320w, img/fotos/maria-3-640.jpg 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw" width="640" height="480" alt="María: la escalera de madera con balaustres torneados" loading="lazy" decoding="async"></picture><svg class="ico foto-lupa" aria-hidden="true" focusable="false"><use href="#i-ampliar"/></svg></button></figure><figure class="foto"><button class="foto-abrir" type="button" data-foto="maria-6" aria-label="Ampliar: María: bajo la escalera, una cómoda tallada y un baúl de mimbre"><picture><source type="image/avif" srcset="img/fotos/maria-6-320.avif 320w, img/fotos/maria-6-640.avif 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><source type="image/webp" srcset="img/fotos/maria-6-320.webp 320w, img/fotos/maria-6-640.webp 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><img src="img/fotos/maria-6-640.jpg" srcset="img/fotos/maria-6-320.jpg 320w, img/fotos/maria-6-640.jpg 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw" width="640" height="480" alt="María: bajo la escalera, una cómoda tallada y un baúl de mimbre" loading="lazy" decoding="async"></picture><svg class="ico foto-lupa" aria-hidden="true" focusable="false"><use href="#i-ampliar"/></svg></button></figure></div>
+            <!-- /fotos:maria-baja -->
+            </article>
+            <article class="estancia" id="e-maria-matrimonio" data-estancia-de="matrimonio">
+              <header><h3>Dormitorio de matrimonio</h3><p class="estancia-tipo">María · tras la galería</p></header>
+              <p>Detrás de la galería de la izquierda, con sus visillos. Cama de matrimonio con colcha de rayas naranjas y suelo de tarima oscura. Se puede poner una cuna.</p>
+            <!-- fotos:maria-matrimonio -->
+            <div class="fotos" data-n="3" style="--cols:3"><figure class="foto"><button class="foto-abrir" type="button" data-foto="maria-12" aria-label="Ampliar: María, dormitorio de matrimonio: la galería acristalada de madera, con visillos, junto a la cama de colcha de rayas naranjas"><picture><source type="image/avif" srcset="img/fotos/maria-12-320.avif 320w, img/fotos/maria-12-640.avif 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><source type="image/webp" srcset="img/fotos/maria-12-320.webp 320w, img/fotos/maria-12-640.webp 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><img src="img/fotos/maria-12-640.jpg" srcset="img/fotos/maria-12-320.jpg 320w, img/fotos/maria-12-640.jpg 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw" width="640" height="480" alt="María, dormitorio de matrimonio: la galería acristalada de madera, con visillos, junto a la cama de colcha de rayas naranjas" loading="lazy" decoding="async"></picture><svg class="ico foto-lupa" aria-hidden="true" focusable="false"><use href="#i-ampliar"/></svg></button></figure><figure class="foto"><button class="foto-abrir" type="button" data-foto="maria-10" aria-label="Ampliar: María, dormitorio de matrimonio: cama con cabecero de madera y colcha de rayas, mesilla y alfombra de colores"><picture><source type="image/avif" srcset="img/fotos/maria-10-320.avif 320w, img/fotos/maria-10-640.avif 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><source type="image/webp" srcset="img/fotos/maria-10-320.webp 320w, img/fotos/maria-10-640.webp 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><img src="img/fotos/maria-10-640.jpg" srcset="img/fotos/maria-10-320.jpg 320w, img/fotos/maria-10-640.jpg 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw" width="640" height="480" alt="María, dormitorio de matrimonio: cama con cabecero de madera y colcha de rayas, mesilla y alfombra de colores" loading="lazy" decoding="async"></picture><svg class="ico foto-lupa" aria-hidden="true" focusable="false"><use href="#i-ampliar"/></svg></button></figure><figure class="foto"><button class="foto-abrir" type="button" data-foto="maria-11" aria-label="Ampliar: María, dormitorio de matrimonio: el armario empotrado de madera oscura y la puerta al rellano"><picture><source type="image/avif" srcset="img/fotos/maria-11-320.avif 320w, img/fotos/maria-11-640.avif 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><source type="image/webp" srcset="img/fotos/maria-11-320.webp 320w, img/fotos/maria-11-640.webp 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><img src="img/fotos/maria-11-640.jpg" srcset="img/fotos/maria-11-320.jpg 320w, img/fotos/maria-11-640.jpg 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw" width="640" height="480" alt="María, dormitorio de matrimonio: el armario empotrado de madera oscura y la puerta al rellano" loading="lazy" decoding="async"></picture><svg class="ico foto-lupa" aria-hidden="true" focusable="false"><use href="#i-ampliar"/></svg></button></figure></div>
+            <!-- /fotos:maria-matrimonio -->
+            </article>
+            <article class="estancia" id="e-maria-dos-camas" data-estancia-de="dos-camas">
+              <header><h3>Dormitorio de dos camas</h3><p class="estancia-tipo">María · planta alta</p></header>
+              <p>Paredes azules y dos camas con cabecero de forja, que se pueden juntar.</p>
+            <!-- fotos:maria-dos-camas -->
+            <div class="fotos" data-n="3" style="--cols:3"><figure class="foto"><button class="foto-abrir" type="button" data-foto="maria-7" aria-label="Ampliar: María, dormitorio de dos camas: paredes azules, dos camas con cabecero de forja y un radiador bajo la ventana"><picture><source type="image/avif" srcset="img/fotos/maria-7-320.avif 320w, img/fotos/maria-7-640.avif 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><source type="image/webp" srcset="img/fotos/maria-7-320.webp 320w, img/fotos/maria-7-640.webp 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><img src="img/fotos/maria-7-640.jpg" srcset="img/fotos/maria-7-320.jpg 320w, img/fotos/maria-7-640.jpg 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw" width="640" height="480" alt="María, dormitorio de dos camas: paredes azules, dos camas con cabecero de forja y un radiador bajo la ventana" loading="lazy" decoding="async"></picture><svg class="ico foto-lupa" aria-hidden="true" focusable="false"><use href="#i-ampliar"/></svg></button></figure><figure class="foto"><button class="foto-abrir" type="button" data-foto="maria-8" aria-label="Ampliar: María, dormitorio de dos camas: las dos camas juntas, con colchas azules y una lámpara en la mesilla"><picture><source type="image/avif" srcset="img/fotos/maria-8-320.avif 320w, img/fotos/maria-8-640.avif 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><source type="image/webp" srcset="img/fotos/maria-8-320.webp 320w, img/fotos/maria-8-640.webp 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><img src="img/fotos/maria-8-640.jpg" srcset="img/fotos/maria-8-320.jpg 320w, img/fotos/maria-8-640.jpg 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw" width="640" height="480" alt="María, dormitorio de dos camas: las dos camas juntas, con colchas azules y una lámpara en la mesilla" loading="lazy" decoding="async"></picture><svg class="ico foto-lupa" aria-hidden="true" focusable="false"><use href="#i-ampliar"/></svg></button></figure><figure class="foto"><button class="foto-abrir" type="button" data-foto="maria-9" aria-label="Ampliar: María, dormitorio de dos camas: la puerta al rellano y la barandilla de la escalera"><picture><source type="image/avif" srcset="img/fotos/maria-9-320.avif 320w, img/fotos/maria-9-640.avif 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><source type="image/webp" srcset="img/fotos/maria-9-320.webp 320w, img/fotos/maria-9-640.webp 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><img src="img/fotos/maria-9-640.jpg" srcset="img/fotos/maria-9-320.jpg 320w, img/fotos/maria-9-640.jpg 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw" width="640" height="480" alt="María, dormitorio de dos camas: la puerta al rellano y la barandilla de la escalera" loading="lazy" decoding="async"></picture><svg class="ico foto-lupa" aria-hidden="true" focusable="false"><use href="#i-ampliar"/></svg></button></figure></div>
+            <!-- /fotos:maria-dos-camas -->
+            </article>
+            <article class="estancia" id="e-maria-bano" data-estancia-de="bano">
+              <header><h3>Baño</h3><p class="estancia-tipo">María · planta alta</p></header>
+              <p>Con ducha amplia de mampara, alicatado en ocre y azul.</p>
+            <!-- fotos:maria-bano -->
+            <div class="fotos" data-n="2" style="--cols:2"><figure class="foto"><button class="foto-abrir" type="button" data-foto="maria-13" aria-label="Ampliar: María, baño: alicatado ocre y azul, lavabo con mueble de madera y espejo"><picture><source type="image/avif" srcset="img/fotos/maria-13-320.avif 320w, img/fotos/maria-13-640.avif 640w" sizes="(min-width: 1100px) 450px, (min-width: 700px) 44vw, 46vw"><source type="image/webp" srcset="img/fotos/maria-13-320.webp 320w, img/fotos/maria-13-640.webp 640w" sizes="(min-width: 1100px) 450px, (min-width: 700px) 44vw, 46vw"><img src="img/fotos/maria-13-640.jpg" srcset="img/fotos/maria-13-320.jpg 320w, img/fotos/maria-13-640.jpg 640w" sizes="(min-width: 1100px) 450px, (min-width: 700px) 44vw, 46vw" width="640" height="480" alt="María, baño: alicatado ocre y azul, lavabo con mueble de madera y espejo" loading="lazy" decoding="async"></picture><svg class="ico foto-lupa" aria-hidden="true" focusable="false"><use href="#i-ampliar"/></svg></button></figure><figure class="foto"><button class="foto-abrir" type="button" data-foto="maria-14" aria-label="Ampliar: María, baño: la ducha con mampara junto al inodoro"><picture><source type="image/avif" srcset="img/fotos/maria-14-320.avif 320w, img/fotos/maria-14-640.avif 640w" sizes="(min-width: 1100px) 450px, (min-width: 700px) 44vw, 46vw"><source type="image/webp" srcset="img/fotos/maria-14-320.webp 320w, img/fotos/maria-14-640.webp 640w" sizes="(min-width: 1100px) 450px, (min-width: 700px) 44vw, 46vw"><img src="img/fotos/maria-14-640.jpg" srcset="img/fotos/maria-14-320.jpg 320w, img/fotos/maria-14-640.jpg 640w" sizes="(min-width: 1100px) 450px, (min-width: 700px) 44vw, 46vw" width="640" height="480" alt="María, baño: la ducha con mampara junto al inodoro" loading="lazy" decoding="async"></picture><svg class="ico foto-lupa" aria-hidden="true" focusable="false"><use href="#i-ampliar"/></svg></button></figure></div>
+            <!-- /fotos:maria-bano -->
+            </article>
+          </div>
+          <div class="apto-panel" data-apto-panel="esperanza" id="panel-esperanza" hidden>
+            <article class="estancia" id="e-esperanza-baja" data-estancia-de="baja">
+              <header><h3>Salón y cocina</h3><p class="estancia-tipo">Esperanza · planta baja</p></header>
+              <p>Un solo espacio con suelo de barro y paredes amarillo claro: cocina en L, mesa de comedor, sofá-cama, televisión y la estufa de leña de hierro. De aquí sube la escalera de madera. El aseo, con la lavadora, está abajo.</p>
+            <!-- fotos:esperanza-baja -->
+            <div class="fotos" data-n="5" style="--cols:3"><figure class="foto"><button class="foto-abrir" type="button" data-foto="esperanza-1" aria-label="Ampliar: Esperanza, planta baja: el salón y el comedor, con suelo de barro y paredes amarillo claro; al fondo, la cocina"><picture><source type="image/avif" srcset="img/fotos/esperanza-1-320.avif 320w, img/fotos/esperanza-1-640.avif 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><source type="image/webp" srcset="img/fotos/esperanza-1-320.webp 320w, img/fotos/esperanza-1-640.webp 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><img src="img/fotos/esperanza-1-640.jpg" srcset="img/fotos/esperanza-1-320.jpg 320w, img/fotos/esperanza-1-640.jpg 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw" width="640" height="480" alt="Esperanza, planta baja: el salón y el comedor, con suelo de barro y paredes amarillo claro; al fondo, la cocina" loading="lazy" decoding="async"></picture><svg class="ico foto-lupa" aria-hidden="true" focusable="false"><use href="#i-ampliar"/></svg></button></figure><figure class="foto"><button class="foto-abrir" type="button" data-foto="esperanza-2" aria-label="Ampliar: Esperanza: el comedor, la estufa de leña de hierro y, al fondo, la escalera de madera"><picture><source type="image/avif" srcset="img/fotos/esperanza-2-320.avif 320w, img/fotos/esperanza-2-640.avif 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><source type="image/webp" srcset="img/fotos/esperanza-2-320.webp 320w, img/fotos/esperanza-2-640.webp 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><img src="img/fotos/esperanza-2-640.jpg" srcset="img/fotos/esperanza-2-320.jpg 320w, img/fotos/esperanza-2-640.jpg 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw" width="640" height="480" alt="Esperanza: el comedor, la estufa de leña de hierro y, al fondo, la escalera de madera" loading="lazy" decoding="async"></picture><svg class="ico foto-lupa" aria-hidden="true" focusable="false"><use href="#i-ampliar"/></svg></button></figure><figure class="foto"><button class="foto-abrir" type="button" data-foto="esperanza-3" aria-label="Ampliar: Esperanza: la cocina de madera clara con horno, microondas y frigorífico, y la mesa de comedor"><picture><source type="image/avif" srcset="img/fotos/esperanza-3-320.avif 320w, img/fotos/esperanza-3-640.avif 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><source type="image/webp" srcset="img/fotos/esperanza-3-320.webp 320w, img/fotos/esperanza-3-640.webp 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><img src="img/fotos/esperanza-3-640.jpg" srcset="img/fotos/esperanza-3-320.jpg 320w, img/fotos/esperanza-3-640.jpg 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw" width="640" height="480" alt="Esperanza: la cocina de madera clara con horno, microondas y frigorífico, y la mesa de comedor" loading="lazy" decoding="async"></picture><svg class="ico foto-lupa" aria-hidden="true" focusable="false"><use href="#i-ampliar"/></svg></button></figure><figure class="foto"><button class="foto-abrir" type="button" data-foto="esperanza-4" aria-label="Ampliar: Esperanza: la cocina en L y la mesa con un tapete"><picture><source type="image/avif" srcset="img/fotos/esperanza-4-320.avif 320w, img/fotos/esperanza-4-640.avif 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><source type="image/webp" srcset="img/fotos/esperanza-4-320.webp 320w, img/fotos/esperanza-4-640.webp 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><img src="img/fotos/esperanza-4-640.jpg" srcset="img/fotos/esperanza-4-320.jpg 320w, img/fotos/esperanza-4-640.jpg 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw" width="640" height="480" alt="Esperanza: la cocina en L y la mesa con un tapete" loading="lazy" decoding="async"></picture><svg class="ico foto-lupa" aria-hidden="true" focusable="false"><use href="#i-ampliar"/></svg></button></figure><figure class="foto"><button class="foto-abrir" type="button" data-foto="esperanza-5" aria-label="Ampliar: Esperanza: la mesa de comedor, el sofá-cama y, al fondo, la ventana y la puerta de la calle"><picture><source type="image/avif" srcset="img/fotos/esperanza-5-320.avif 320w, img/fotos/esperanza-5-640.avif 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><source type="image/webp" srcset="img/fotos/esperanza-5-320.webp 320w, img/fotos/esperanza-5-640.webp 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><img src="img/fotos/esperanza-5-640.jpg" srcset="img/fotos/esperanza-5-320.jpg 320w, img/fotos/esperanza-5-640.jpg 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw" width="640" height="480" alt="Esperanza: la mesa de comedor, el sofá-cama y, al fondo, la ventana y la puerta de la calle" loading="lazy" decoding="async"></picture><svg class="ico foto-lupa" aria-hidden="true" focusable="false"><use href="#i-ampliar"/></svg></button></figure></div>
+            <!-- /fotos:esperanza-baja -->
+            </article>
+            <article class="estancia" id="e-esperanza-matrimonio" data-estancia-de="matrimonio">
+              <header><h3>Dormitorio de matrimonio</h3><p class="estancia-tipo">Esperanza · tras la galería</p></header>
+              <p>Detrás de la galería de la derecha, con sus visillos. Cama de matrimonio con cabecero de forja y colcha de patchwork. Se puede poner una cuna.</p>
+            <!-- fotos:esperanza-matrimonio -->
+            <div class="fotos" data-n="3" style="--cols:3"><figure class="foto"><button class="foto-abrir" type="button" data-foto="esperanza-7" aria-label="Ampliar: Esperanza, dormitorio de matrimonio: colcha de patchwork, cómoda de madera y la galería a un lado"><picture><source type="image/avif" srcset="img/fotos/esperanza-7-320.avif 320w, img/fotos/esperanza-7-640.avif 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><source type="image/webp" srcset="img/fotos/esperanza-7-320.webp 320w, img/fotos/esperanza-7-640.webp 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><img src="img/fotos/esperanza-7-640.jpg" srcset="img/fotos/esperanza-7-320.jpg 320w, img/fotos/esperanza-7-640.jpg 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw" width="640" height="480" alt="Esperanza, dormitorio de matrimonio: colcha de patchwork, cómoda de madera y la galería a un lado" loading="lazy" decoding="async"></picture><svg class="ico foto-lupa" aria-hidden="true" focusable="false"><use href="#i-ampliar"/></svg></button></figure><figure class="foto"><button class="foto-abrir" type="button" data-foto="esperanza-8" aria-label="Ampliar: Esperanza, dormitorio de matrimonio: la cama junto a la galería acristalada, con visillos"><picture><source type="image/avif" srcset="img/fotos/esperanza-8-320.avif 320w, img/fotos/esperanza-8-640.avif 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><source type="image/webp" srcset="img/fotos/esperanza-8-320.webp 320w, img/fotos/esperanza-8-640.webp 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><img src="img/fotos/esperanza-8-640.jpg" srcset="img/fotos/esperanza-8-320.jpg 320w, img/fotos/esperanza-8-640.jpg 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw" width="640" height="480" alt="Esperanza, dormitorio de matrimonio: la cama junto a la galería acristalada, con visillos" loading="lazy" decoding="async"></picture><svg class="ico foto-lupa" aria-hidden="true" focusable="false"><use href="#i-ampliar"/></svg></button></figure><figure class="foto"><button class="foto-abrir" type="button" data-foto="esperanza-6" aria-label="Ampliar: Esperanza, dormitorio de matrimonio: cama con cabecero de forja y colcha de patchwork, y dos lámparas de mesilla"><picture><source type="image/avif" srcset="img/fotos/esperanza-6-320.avif 320w, img/fotos/esperanza-6-640.avif 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><source type="image/webp" srcset="img/fotos/esperanza-6-320.webp 320w, img/fotos/esperanza-6-640.webp 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><img src="img/fotos/esperanza-6-640.jpg" srcset="img/fotos/esperanza-6-320.jpg 320w, img/fotos/esperanza-6-640.jpg 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw" width="640" height="480" alt="Esperanza, dormitorio de matrimonio: cama con cabecero de forja y colcha de patchwork, y dos lámparas de mesilla" loading="lazy" decoding="async"></picture><svg class="ico foto-lupa" aria-hidden="true" focusable="false"><use href="#i-ampliar"/></svg></button></figure></div>
+            <!-- /fotos:esperanza-matrimonio -->
+            </article>
+            <article class="estancia" id="e-esperanza-dos-camas" data-estancia-de="dos-camas">
+              <header><h3>Dormitorio de dos camas</h3><p class="estancia-tipo">Esperanza · planta alta</p></header>
+              <p>Paredes verde lima, dos camas con cabecero de madera y un armario de pino.</p>
+            <!-- fotos:esperanza-dos-camas -->
+            <div class="fotos" data-n="3" style="--cols:3"><figure class="foto"><button class="foto-abrir" type="button" data-foto="esperanza-9" aria-label="Ampliar: Esperanza, dormitorio de dos camas: paredes verde lima, armario de pino y la puerta al rellano"><picture><source type="image/avif" srcset="img/fotos/esperanza-9-320.avif 320w, img/fotos/esperanza-9-640.avif 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><source type="image/webp" srcset="img/fotos/esperanza-9-320.webp 320w, img/fotos/esperanza-9-640.webp 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><img src="img/fotos/esperanza-9-640.jpg" srcset="img/fotos/esperanza-9-320.jpg 320w, img/fotos/esperanza-9-640.jpg 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw" width="640" height="480" alt="Esperanza, dormitorio de dos camas: paredes verde lima, armario de pino y la puerta al rellano" loading="lazy" decoding="async"></picture><svg class="ico foto-lupa" aria-hidden="true" focusable="false"><use href="#i-ampliar"/></svg></button></figure><figure class="foto"><button class="foto-abrir" type="button" data-foto="esperanza-10" aria-label="Ampliar: Esperanza, dormitorio de dos camas: dos camas con cabecero de madera y colchas de rayas"><picture><source type="image/avif" srcset="img/fotos/esperanza-10-320.avif 320w, img/fotos/esperanza-10-640.avif 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><source type="image/webp" srcset="img/fotos/esperanza-10-320.webp 320w, img/fotos/esperanza-10-640.webp 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><img src="img/fotos/esperanza-10-640.jpg" srcset="img/fotos/esperanza-10-320.jpg 320w, img/fotos/esperanza-10-640.jpg 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw" width="640" height="480" alt="Esperanza, dormitorio de dos camas: dos camas con cabecero de madera y colchas de rayas" loading="lazy" decoding="async"></picture><svg class="ico foto-lupa" aria-hidden="true" focusable="false"><use href="#i-ampliar"/></svg></button></figure><figure class="foto"><button class="foto-abrir" type="button" data-foto="esperanza-11" aria-label="Ampliar: Esperanza, dormitorio de dos camas: las dos camas de frente, con sus mesillas y apliques"><picture><source type="image/avif" srcset="img/fotos/esperanza-11-320.avif 320w, img/fotos/esperanza-11-640.avif 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><source type="image/webp" srcset="img/fotos/esperanza-11-320.webp 320w, img/fotos/esperanza-11-640.webp 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><img src="img/fotos/esperanza-11-640.jpg" srcset="img/fotos/esperanza-11-320.jpg 320w, img/fotos/esperanza-11-640.jpg 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw" width="640" height="480" alt="Esperanza, dormitorio de dos camas: las dos camas de frente, con sus mesillas y apliques" loading="lazy" decoding="async"></picture><svg class="ico foto-lupa" aria-hidden="true" focusable="false"><use href="#i-ampliar"/></svg></button></figure></div>
+            <!-- /fotos:esperanza-dos-camas -->
+            </article>
+            <article class="estancia" id="e-esperanza-bano" data-estancia-de="bano">
+              <header><h3>Baño</h3><p class="estancia-tipo">Esperanza · planta alta</p></header>
+              <p>Con ducha amplia, alicatado en tonos rosa.</p>
+            <!-- fotos:esperanza-bano -->
+            <div class="fotos" data-n="1" style="--cols:1"><figure class="foto"><button class="foto-abrir" type="button" data-foto="esperanza-12" aria-label="Ampliar: Esperanza, baño: alicatado rosa, lavabo con mueble de madera, bidé e inodoro"><picture><source type="image/avif" srcset="img/fotos/esperanza-12-320.avif 320w, img/fotos/esperanza-12-640.avif 640w" sizes="(min-width: 1100px) 640px, (min-width: 700px) 88vw, 92vw"><source type="image/webp" srcset="img/fotos/esperanza-12-320.webp 320w, img/fotos/esperanza-12-640.webp 640w" sizes="(min-width: 1100px) 640px, (min-width: 700px) 88vw, 92vw"><img src="img/fotos/esperanza-12-640.jpg" srcset="img/fotos/esperanza-12-320.jpg 320w, img/fotos/esperanza-12-640.jpg 640w" sizes="(min-width: 1100px) 640px, (min-width: 700px) 88vw, 92vw" width="640" height="480" alt="Esperanza, baño: alicatado rosa, lavabo con mueble de madera, bidé e inodoro" loading="lazy" decoding="async"></picture><svg class="ico foto-lupa" aria-hidden="true" focusable="false"><use href="#i-ampliar"/></svg></button></figure></div>
+            <!-- /fotos:esperanza-bano -->
+            </article>
+          </div>
+          <article class="estancia" id="e-fuera" data-estancia-de="fuera">
+            <header><h3>Fuera</h3><p class="estancia-tipo">La casa y lo que se ve</p></header>
+            <p>La calleja de delante, con el hórreo enfrente y la peña detrás; la hilera de casas de La Cantera y, más abajo, Rioseco y su embalse.</p>
+          <!-- fotos:fuera -->
+            <div class="fotos" data-n="7" style="--cols:3"><figure class="foto"><button class="foto-abrir" type="button" data-foto="fuera-fachada" aria-label="Ampliar: La fachada: piedra, dos puertas de madera partidas y, arriba, las dos galerías acristaladas bajo el alero"><picture><source type="image/avif" srcset="img/fotos/fuera-fachada-320.avif 320w, img/fotos/fuera-fachada-640.avif 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><source type="image/webp" srcset="img/fotos/fuera-fachada-320.webp 320w, img/fotos/fuera-fachada-640.webp 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><img src="img/fotos/fuera-fachada-640.jpg" srcset="img/fotos/fuera-fachada-320.jpg 320w, img/fotos/fuera-fachada-640.jpg 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw" width="640" height="480" alt="La fachada: piedra, dos puertas de madera partidas y, arriba, las dos galerías acristaladas bajo el alero" loading="lazy" decoding="async"></picture><svg class="ico foto-lupa" aria-hidden="true" focusable="false"><use href="#i-ampliar"/></svg></button></figure><figure class="foto"><button class="foto-abrir" type="button" data-foto="fuera-horreo" aria-label="Ampliar: La calleja delante de la casa, con el hórreo enfrente y la peña detrás"><picture><source type="image/avif" srcset="img/fotos/fuera-horreo-340.avif 340w, img/fotos/fuera-horreo-680.avif 680w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><source type="image/webp" srcset="img/fotos/fuera-horreo-340.webp 340w, img/fotos/fuera-horreo-680.webp 680w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><img src="img/fotos/fuera-horreo-680.jpg" srcset="img/fotos/fuera-horreo-340.jpg 340w, img/fotos/fuera-horreo-680.jpg 680w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw" width="680" height="510" alt="La calleja delante de la casa, con el hórreo enfrente y la peña detrás" loading="lazy" decoding="async"></picture><svg class="ico foto-lupa" aria-hidden="true" focusable="false"><use href="#i-ampliar"/></svg></button></figure><figure class="foto"><button class="foto-abrir" type="button" data-foto="fuera-calleja" aria-label="Ampliar: La casa en escorzo, con la calleja que sube y la hilera de casas de piedra y madera"><picture><source type="image/avif" srcset="img/fotos/fuera-calleja-340.avif 340w, img/fotos/fuera-calleja-680.avif 680w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><source type="image/webp" srcset="img/fotos/fuera-calleja-340.webp 340w, img/fotos/fuera-calleja-680.webp 680w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><img src="img/fotos/fuera-calleja-680.jpg" srcset="img/fotos/fuera-calleja-340.jpg 340w, img/fotos/fuera-calleja-680.jpg 680w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw" width="680" height="510" alt="La casa en escorzo, con la calleja que sube y la hilera de casas de piedra y madera" loading="lazy" decoding="async"></picture><svg class="ico foto-lupa" aria-hidden="true" focusable="false"><use href="#i-ampliar"/></svg></button></figure><figure class="foto"><button class="foto-abrir" type="button" data-foto="fuera-vista" aria-label="Ampliar: La vista desde la casa: tejados, una valla de madera y el valle con los montes al fondo"><picture><source type="image/avif" srcset="img/fotos/fuera-vista-340.avif 340w, img/fotos/fuera-vista-680.avif 680w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><source type="image/webp" srcset="img/fotos/fuera-vista-340.webp 340w, img/fotos/fuera-vista-680.webp 680w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><img src="img/fotos/fuera-vista-680.jpg" srcset="img/fotos/fuera-vista-340.jpg 340w, img/fotos/fuera-vista-680.jpg 680w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw" width="680" height="510" alt="La vista desde la casa: tejados, una valla de madera y el valle con los montes al fondo" loading="lazy" decoding="async"></picture><svg class="ico foto-lupa" aria-hidden="true" focusable="false"><use href="#i-ampliar"/></svg></button></figure><figure class="foto"><button class="foto-abrir" type="button" data-foto="fuera-rioseco" aria-label="Ampliar: Rioseco y el embalse, abajo, entre prados y castaños"><picture><source type="image/avif" srcset="img/fotos/fuera-rioseco-320.avif 320w, img/fotos/fuera-rioseco-640.avif 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><source type="image/webp" srcset="img/fotos/fuera-rioseco-320.webp 320w, img/fotos/fuera-rioseco-640.webp 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><img src="img/fotos/fuera-rioseco-640.jpg" srcset="img/fotos/fuera-rioseco-320.jpg 320w, img/fotos/fuera-rioseco-640.jpg 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw" width="640" height="480" alt="Rioseco y el embalse, abajo, entre prados y castaños" loading="lazy" decoding="async"></picture><svg class="ico foto-lupa" aria-hidden="true" focusable="false"><use href="#i-ampliar"/></svg></button></figure><figure class="foto"><button class="foto-abrir" type="button" data-foto="fuera-panera" aria-label="Ampliar: Un hórreo de piedra y madera del pueblo, con el valle y las montañas detrás"><picture><source type="image/avif" srcset="img/fotos/fuera-panera-320.avif 320w, img/fotos/fuera-panera-640.avif 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><source type="image/webp" srcset="img/fotos/fuera-panera-320.webp 320w, img/fotos/fuera-panera-640.webp 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><img src="img/fotos/fuera-panera-640.jpg" srcset="img/fotos/fuera-panera-320.jpg 320w, img/fotos/fuera-panera-640.jpg 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw" width="640" height="480" alt="Un hórreo de piedra y madera del pueblo, con el valle y las montañas detrás" loading="lazy" decoding="async"></picture><svg class="ico foto-lupa" aria-hidden="true" focusable="false"><use href="#i-ampliar"/></svg></button></figure><figure class="foto"><button class="foto-abrir" type="button" data-foto="fuera-ladera" aria-label="Ampliar: Casas de la ladera entre prados, bajo los montes de Redes"><picture><source type="image/avif" srcset="img/fotos/fuera-ladera-320.avif 320w, img/fotos/fuera-ladera-640.avif 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><source type="image/webp" srcset="img/fotos/fuera-ladera-320.webp 320w, img/fotos/fuera-ladera-640.webp 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw"><img src="img/fotos/fuera-ladera-640.jpg" srcset="img/fotos/fuera-ladera-320.jpg 320w, img/fotos/fuera-ladera-640.jpg 640w" sizes="(min-width: 1100px) 300px, (min-width: 700px) 29vw, 46vw" width="640" height="480" alt="Casas de la ladera entre prados, bajo los montes de Redes" loading="lazy" decoding="async"></picture><svg class="ico foto-lupa" aria-hidden="true" focusable="false"><use href="#i-ampliar"/></svg></button></figure></div>
+            <!-- /fotos:fuera -->
+          </article>
+        </div>
+      </div>
+      <i class="punto punto--fin" data-parada="3" aria-hidden="true"></i>
+    </div>
+  </section>
+
+  <!-- ============ 4 · EL ENTORNO (lo que mira la casa) ============ -->
+  <section class="parada parada--entorno" id="entorno" aria-labelledby="entorno-tit">
+    <div class="pegado">
+      <div class="bloque-texto">
+        <i class="punto" data-parada="4" data-en=".5" aria-hidden="true"></i>
+        <h2 class="titular" id="entorno-tit">A los pies del Pico La Xamoca.</h2>
+        <p>Campiellos está en el Parque Natural de Redes, Reserva de la Biosfera, a unos 530 metros. Su web lo llama «el pueblo más soleyero del concejo». Desde arriba se ven el valle, Rioseco y su embalse.</p>
+        <div class="estaciones" role="group" aria-label="Ver el valle en otra estación">
+          <button type="button" data-estacion="primavera" aria-pressed="false">Primavera</button>
+          <button type="button" data-estacion="verano" aria-pressed="false">Verano</button>
+          <button type="button" data-estacion="otono" aria-pressed="false">Otoño</button>
+          <button type="button" data-estacion="invierno" aria-pressed="false">Invierno</button>
+        </div>
+        <p class="estacion-sol" id="estacion-sol" aria-live="polite"></p>
+        <h3 class="cerca-tit">A pie</h3>
+        <ul class="a-pie" id="a-pie">
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-ruta"/></svg><span id="ruta-xamoca">La ruta PR.AS-123, al Pico La Xamoca, sale de Campiellos.</span></li>
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-ruta"/></svg><span>La Ruta del Alba empieza en Soto de Agues, a 5,4 km en coche (9 minutos).</span></li>
+        </ul>
+        <h3 class="cerca-tit">En coche desde la casa</h3>
+        <ul class="cerca" id="cerca" aria-label="Qué hay cerca, en coche desde la casa"></ul>
+        <p class="nota" id="cerca-nota">Distancias por carretera desde la casa, con OpenStreetMap (OSRM).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5 · SERVICIOS Y CONDICIONES ============ -->
+  <section class="parada parada--servicios hoja hoja--lado" id="servicios" aria-labelledby="servicios-tit">
+    <div class="hoja-dentro">
+      <header class="hoja-cabeza">
+        <i class="punto" data-parada="5" aria-hidden="true"></i>
+        <h2 class="titular" id="servicios-tit">Lo que tiene cada dúplex.</h2>
+      </header>
+      <!-- la ficha como una galería: arriba los paños grandes (las cifras), abajo la fila de cristales pequeños
+           (los servicios) y el antepecho (las condiciones). En la versión sobria, sin carpintería. -->
+      <div class="ficha">
+        <dl class="ficha-cifras">
+          <div><dt>personas, como mucho</dt><dd><span data-dato="plazas">5</span></dd><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-personas"/></svg></div>
+          <div><dt>dormitorios</dt><dd><span data-dato="dormitorios">2</span></dd><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-cama"/></svg></div>
+          <div><dt>baño y aseo</dt><dd>1 + 1</dd><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-ducha"/></svg></div>
+          <div><dt>plantas, en dúplex</dt><dd>2</dd><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-escalera"/></svg></div>
+        </dl>
+        <ul class="servicios">
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-cocina"/></svg><div><b>Cocina equipada</b><span>Lavavajillas, horno, microondas, nevera, plancha y cafetera.</span></div></li>
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-fuego"/></svg><div><b>Estufa de leña</b><span>De hierro, en el salón.</span></div></li>
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-calor"/></svg><div><b>Calefacción</b><span>Radiadores en las estancias.</span></div></li>
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-lavadora"/></svg><div><b>Lavadora</b><span>En el aseo de abajo.</span></div></li>
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-tele"/></svg><div><b>Televisión y DVD</b><span>En el salón.</span></div></li>
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-cuna"/></svg><div><b>Cuna</b><span>Se puede poner en el dormitorio de matrimonio.</span></div></li>
+        </ul>
+        <p class="camas">Camas: una de matrimonio, dos individuales y el sofá-cama del salón. En total, <span data-dato="plazasTotal">10</span> plazas entre los dos dúplex (con 2 supletorias); el reparto por apartamento, <span class="por-confirmar-marca">por confirmar</span>.</p>
+        <p class="ficha-falta">Wifi, aparcamiento, ropa de cama y toallas: <span class="por-confirmar-marca">por confirmar</span>.</p>
+      </div>
+      <div class="normas">
+        <h3>Condiciones</h3>
+        <dl>
+          <div><dt>Entrada</dt><dd>Desde las <span data-dato="entrada">16:00</span></dd></div>
+          <div><dt>Salida</dt><dd>Hasta las <span data-dato="salida">12:00</span></dd></div>
+          <div><dt>Estancia</dt><dd>Mínimo <span data-dato="minNoches">2</span> noches; largas, a consultar</dd></div>
+          <div><dt>Pago</dt><dd>Al entregar las llaves</dd></div>
+          <div><dt>Mascotas</dt><dd>No se admiten</dd></div>
+          <div><dt>Abierto</dt><dd>Todo el año <span class="por-confirmar-marca">por confirmar</span></dd></div>
+          <div><dt>Categoría</dt><dd>Apartamentos rurales, <span data-dato="llaves">2</span> llaves</dd></div>
+          <div><dt>Registro de turismo</dt><dd><span data-dato="registro">AR-631-AS</span> <span class="por-confirmar-marca">por comprobar</span></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5→6 · OPINIONES (en la calleja, por la tarde) ============ -->
+  <section class="parada parada--opiniones" id="opiniones" aria-labelledby="opiniones-tit">
+    <div class="opiniones-dentro bloque-texto">
+      <h2 class="titular" id="opiniones-tit">Lo que escriben quienes han estado.</h2>
+      <figure class="cita">
+        <blockquote><p>«…las vistas que hay desde la casa, impresionantes; eso de comer viendo las montañas es algo maravilloso… y el que los niños puedan salir a la calle sin peligro está genial…»</p></blockquote>
+        <figcaption>Mayte <span>julio de 2017, en Escapada Rural</span></figcaption>
+      </figure>
+      <figure class="cita">
+        <blockquote><p>«…está todo muy limpio y como nuevo y muy completo, no le falta de nada, las camas muy cómodas y el pueblo muy tranquilo.»</p></blockquote>
+        <figcaption>Guillermo González <span>agosto de 2018, en Escapada Rural</span></figcaption>
+      </figure>
+      <figure class="cita">
+        <blockquote><p>«La dueña, Maria Luisa, encantadora con un trato muy cercano y familiar. Sin duda un lugar para descansar y desconectar.»</p></blockquote>
+        <figcaption>Alicia Quiñones <span>abril de 2017, en Escapada Rural</span></figcaption>
+      </figure>
+      <a class="enlace-fuera" href="https://www.escapadarural.com/casa-rural/asturias/apartamentos-la-cantera/opiniones" data-dato-href="escapadaRural" target="_blank" rel="noopener">Leer sus opiniones en Escapada Rural<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-fuera"/></svg></a>
+    </div>
+  </section>
+
+  <!-- ============ 6 · RESERVAR (de noche, las galerías encendidas) ============ -->
+  <section class="parada parada--reservar" id="reservar" aria-labelledby="reservar-tit">
+    <div class="reservar-dentro">
+      <header class="reservar-cabeza bloque-texto">
+        <i class="punto" data-parada="6" aria-hidden="true"></i>
+        <h2 class="titular" id="reservar-tit">Elige las fechas.</h2>
+        <p>Hoy se reserva por teléfono o por correo. El calendario de al lado enseña cómo sería reservar en esta misma web.</p>
+        <address class="contacto">
+          <a href="tel:+34680755705" data-dato-href="telefonoEnlace" data-prefijo="tel:"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-tel"/></svg><span data-dato="telefono">680 755 705</span></a>
+          <a href="tel:+34985609044" data-dato-href="telefono2Enlace" data-prefijo="tel:" class="contacto-fijo"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-tel"/></svg><span data-dato="telefono2">985 60 90 44</span></a>
+          <a href="mailto:info@apartamentosruraleslacantera.com" data-dato-href="email" data-prefijo="mailto:" class="contacto-correo"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-correo"/></svg><span data-dato="email">info@apartamentosruraleslacantera.com</span></a>
+          <span class="contacto-linea"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><span data-dato="direccion">La Cantera, 134 · 33993 Campiellos, Sobrescobio (Asturias)</span></span>
+          <span class="contacto-linea contacto-nota">WhatsApp: <span class="por-confirmar-marca">por confirmar</span></span>
+        </address>
+        <div class="mapa" id="mapa">
+          <button class="boton boton--claro mapa-boton" type="button" id="mapa-boton">Ver el mapa</button>
+          <p class="mapa-nota">Al pulsar se carga Google Maps, que puede usar sus cookies.</p>
+        </div>
+      </header>
+
+      <div class="motor" id="motor" aria-labelledby="motor-tit">
+        <div class="motor-cabeza">
+          <h3 id="motor-tit">Fechas y precio</h3>
+          <p class="sello-demo" role="note"><b>Demostración.</b> Así funcionaría un motor de reservas propio. Los días ocupados son de ejemplo y no se envía nada. Los precios son las tarifas publicadas en su web: <span>por confirmar</span>.</p>
+        </div>
+        <div class="motor-aptos" role="group" aria-label="Apartamento">
+          <button type="button" data-motor-apto="maria" aria-pressed="false">María</button>
+          <button type="button" data-motor-apto="esperanza" aria-pressed="false">Esperanza</button>
+          <button type="button" data-motor-apto="cualquiera" aria-pressed="true">El que esté libre</button>
+        </div>
+        <div class="motor-cal" id="motor-cal"></div>
+        <div class="motor-pie">
+          <label class="motor-personas" for="motor-personas">Personas</label>
+          <select id="motor-personas"></select>
+          <fieldset class="motor-tarifa" id="motor-tarifa">
+            <legend>Para dos</legend>
+            <label><input type="radio" name="tarifa" value="dos" checked> Una habitación</label>
+            <label><input type="radio" name="tarifa" value="entero"> El dúplex entero</label>
+          </fieldset>
+          <div class="motor-resumen" id="motor-resumen" aria-live="polite"><p>Elige el día de llegada.</p></div>
+          <a class="boton boton--acento motor-llamar" id="motor-llamar" href="tel:+34680755705"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-tel"/></svg>Llamar al <span data-dato="telefono">680 755 705</span></a>
+          <a class="enlace-motor" id="motor-correo" href="mailto:info@apartamentosruraleslacantera.com">Escribir un correo con estas fechas</a>
+          <p class="motor-supuestos">Tarifas de su web, IVA incluido: el dúplex entero, <span class="precio-ejemplo" data-precio="entero.baja">80 €</span> la noche (<span class="precio-ejemplo" data-precio="entero.alta">90 €</span> en temporada alta); dos personas en una habitación, <span class="precio-ejemplo" data-precio="dos.baja">60 €</span> (<span class="precio-ejemplo" data-precio="dos.alta">65 €</span>). Temporada alta: del 1 de julio al 15 de septiembre, Semana Santa, Navidad y puentes (las fechas de Navidad y de los puentes, aproximadas). Mínimo <span data-dato="minNoches">2</span> noches. Para más de 5 personas, los dos dúplex.</p>
+        </div>
+        <noscript><p>Para reservar: llama al 680 755 705 o al 985 60 90 44, o escribe a info@apartamentosruraleslacantera.com.</p></noscript>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie" id="pie">
+  <div class="pie-dentro">
+    <div class="pie-cierre">
+      <p class="pie-frase">Las dos galerías, encendidas.</p>
+      <span class="galerias galerias--pie" aria-hidden="true"><span class="galeria galeria--izq"></span><span class="galeria galeria--der"></span></span>
+    </div>
+    <div class="pie-cols">
+      <div>
+        <p class="pie-marca">Apartamentos La Cantera</p>
+        <p><span data-dato="direccion">La Cantera, 134 · 33993 Campiellos, Sobrescobio (Asturias)</span><br>Registro de turismo <span data-dato="registro">AR-631-AS</span> (por comprobar)</p>
+      </div>
+      <nav class="pie-legal" aria-label="Avisos legales">
+        <a href="aviso-legal.html">Aviso legal</a>
+        <a href="privacidad.html">Privacidad</a>
+        <a href="cookies.html">Cookies</a>
+        <a href="accesibilidad.html">Accesibilidad</a>
+      </nav>
+    </div>
+    <p class="pie-fuentes">Relieve MDT05 y ortofoto PNOA © Instituto Geográfico Nacional (<a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>). Edificios: Dirección General del Catastro. Carreteras y distancias: © colaboradores de OpenStreetMap (OSRM). Fotos: de su web.</p>
+    <p class="pie-propuesta">Propuesta de web para Apartamentos La Cantera, hecha con los datos de sus fichas públicas. Lo que falta está marcado «por confirmar».</p>
+  </div>
+</footer>
+
+<!-- visor de fotos: abre por NOMBRE (la serie sale de data/fotos.json, la misma lista que la galería) -->
+<dialog class="visor" id="visor" aria-label="Fotos de los apartamentos">
+  <figure class="visor-figura">
+    <img id="visor-img" alt="" width="640" height="480">
+    <figcaption id="visor-pie"></figcaption>
+  </figure>
+  <p class="visor-cuenta" id="visor-cuenta" aria-live="polite"></p>
+  <button class="visor-boton visor-ant" id="visor-ant" type="button" aria-label="Foto anterior"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-izquierda"/></svg></button>
+  <button class="visor-boton visor-sig" id="visor-sig" type="button" aria-label="Foto siguiente"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-derecha"/></svg></button>
+  <button class="visor-boton visor-cerrar" id="visor-cerrar" type="button" aria-label="Cerrar"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-cerrar"/></svg></button>
+</dialog>
+
+<!-- aviso de cookies -->
+<div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
+  <p>Esta web no usa cookies. Guarda en tu navegador que has visto este aviso y, si pulsas «Ver el mapa», Google Maps puede poner las suyas. <a href="cookies.html">Más información</a>.</p>
+  <button class="boton boton--acento" id="cookies-ok" type="button">Entendido</button>
+</div>
+
+<!-- MANDO DE MAQUETA: no viaja al sitio de un cliente (ver README, «Quitar el mando») -->
+<div class="mando" id="mando" role="group" aria-label="Dos versiones de la misma web" hidden>
+  <p class="mando-tit">Versión</p>
+  <div class="mando-fila">
+    <button type="button" data-densidad="galerias" aria-pressed="true">Galerías</button>
+    <button type="button" data-densidad="sobria" aria-pressed="false">Sobria</button>
+  </div>
+  <p class="mando-tit">Color</p>
+  <div class="mando-fila">
+    <button type="button" data-paleta="miel" aria-pressed="true">Miel</button>
+    <button type="button" data-paleta="prado" aria-pressed="false">Prado</button>
+    <button type="button" data-paleta="pena" aria-pressed="false">Peña</button>
+  </div>
+</div>
+<!-- VERSION SOBRIA: una tira con el dato: parada y horas de sol de ese día -->
+<p class="diario" id="diario" aria-hidden="true"><span data-diario="tramo"></span><span data-diario="sol"></span></p>
+<!-- /VERSION SOBRIA -->
+<!-- /MANDO DE MAQUETA -->
+
+<!-- ICONOS -->
+<!-- Phosphor Icons «duotone» y «regular» (MIT). Generado por scripts/iconos.mjs: no editar a mano. -->
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+<symbol id="i-tele" viewBox="0 0 256 256"><path d="M152,72V208H40a8,8,0,0,1-8-8V80a8,8,0,0,1,8-8Z" class="ico-capa"/><path d="M216,64H147.31l34.35-34.34a8,8,0,1,0-11.32-11.32L128,60.69,85.66,18.34A8,8,0,0,0,74.34,29.66L108.69,64H40A16,16,0,0,0,24,80V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V80A16,16,0,0,0,216,64ZM40,80H144V200H40ZM216,200H160V80h56V200Zm-16-84a12,12,0,1,1-12-12A12,12,0,0,1,200,116Zm0,48a12,12,0,1,1-12-12A12,12,0,0,1,200,164Z"/></symbol>
+<symbol id="i-lavadora" viewBox="0 0 256 256"><path d="M184,128a56,56,0,1,1-56-56A56,56,0,0,1,184,128Z" class="ico-capa"/><path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,176H48V48H208V208ZM128,64a64,64,0,1,0,64,64A64.07,64.07,0,0,0,128,64Zm0,112a48,48,0,1,1,48-48A48.05,48.05,0,0,1,128,176ZM200,68a12,12,0,1,1-12-12A12,12,0,0,1,200,68Zm-74.34,49.66-16,16a8,8,0,0,1-11.32-11.32l16-16a8,8,0,0,1,11.32,11.32Zm32-3.32a8,8,0,0,1,0,11.32l-32,32a8,8,0,0,1-11.32-11.32l32-32A8,8,0,0,1,157.66,114.34Z"/></symbol>
+<symbol id="i-cocina" viewBox="0 0 256 256"><path d="M216,80V184a24,24,0,0,1-24,24H64a24,24,0,0,1-24-24V80Z" class="ico-capa"/><path d="M88,48V16a8,8,0,0,1,16,0V48a8,8,0,0,1-16,0Zm40,8a8,8,0,0,0,8-8V16a8,8,0,0,0-16,0V48A8,8,0,0,0,128,56Zm32,0a8,8,0,0,0,8-8V16a8,8,0,0,0-16,0V48A8,8,0,0,0,160,56Zm92.8,46.4L224,124v60a32,32,0,0,1-32,32H64a32,32,0,0,1-32-32V124L3.2,102.4a8,8,0,0,1,9.6-12.8L32,104V80a8,8,0,0,1,8-8H216a8,8,0,0,1,8,8v24l19.2-14.4a8,8,0,0,1,9.6,12.8ZM208,88H48v96a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16Z"/></symbol>
+<symbol id="i-calor" viewBox="0 0 256 256"><path d="M160,138V48a32,32,0,0,0-64,0v90a56,56,0,1,0,64,0Zm-32,70a24,24,0,1,1,24-24A24,24,0,0,1,128,208Z" class="ico-capa"/><path d="M136,153V88a8,8,0,0,0-16,0v65a32,32,0,1,0,16,0Zm-8,47a16,16,0,1,1,16-16A16,16,0,0,1,128,200Zm40-66V48a40,40,0,0,0-80,0v86a64,64,0,1,0,80,0Zm-40,98a48,48,0,0,1-27.42-87.4A8,8,0,0,0,104,138V48a24,24,0,0,1,48,0v90a8,8,0,0,0,3.42,6.56A48,48,0,0,1,128,232Z"/></symbol>
+<symbol id="i-fuego" viewBox="0 0 256 256"><path d="M208,144a80,80,0,0,1-160,0c0-30.57,14.42-58.26,31-80l33,32,26.27-72C159.86,41.92,208,88.15,208,144Z" class="ico-capa"/><path d="M183.89,153.34a57.6,57.6,0,0,1-46.56,46.55A8.75,8.75,0,0,1,136,200a8,8,0,0,1-1.32-15.89c16.57-2.79,30.63-16.85,33.44-33.45a8,8,0,0,1,15.78,2.68ZM216,144a88,88,0,0,1-176,0c0-27.92,11-56.47,32.66-84.85a8,8,0,0,1,11.93-.89l24.12,23.41,22-60.41a8,8,0,0,1,12.63-3.41C165.21,36,216,84.55,216,144Zm-16,0c0-46.09-35.79-85.92-58.21-106.33L119.52,98.74a8,8,0,0,1-13.09,3L80.06,76.16C64.09,99.21,56,122,56,144a72,72,0,0,0,144,0Z"/></symbol>
+<symbol id="i-cuna" viewBox="0 0 256 256"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" class="ico-capa"/><path d="M92,140a12,12,0,1,1,12-12A12,12,0,0,1,92,140Zm72-24a12,12,0,1,0,12,12A12,12,0,0,0,164,116Zm-12.27,45.23a45,45,0,0,1-47.46,0,8,8,0,0,0-8.54,13.54,61,61,0,0,0,64.54,0,8,8,0,0,0-8.54-13.54ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88.11,88.11,0,0,0-84.09-87.91C120.32,56.38,120,71.88,120,72a8,8,0,0,0,16,0,8,8,0,0,1,16,0,24,24,0,0,1-48,0c0-.73.13-14.3,8.46-30.63A88,88,0,1,0,216,128Z"/></symbol>
+<symbol id="i-personas" viewBox="0 0 256 256"><path d="M168,144a40,40,0,1,1-40-40A40,40,0,0,1,168,144ZM64,56A32,32,0,1,0,96,88,32,32,0,0,0,64,56Zm128,0a32,32,0,1,0,32,32A32,32,0,0,0,192,56Z" class="ico-capa"/><path d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1,0-16,24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.85,8,57,57,0,0,0-98.15,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z"/></symbol>
+<symbol id="i-cama" viewBox="0 0 256 256"><path d="M248,112v56H112V80H216A32,32,0,0,1,248,112Z" class="ico-capa"/><path d="M216,72H32V48a8,8,0,0,0-16,0V208a8,8,0,0,0,16,0V176H240v32a8,8,0,0,0,16,0V112A40,40,0,0,0,216,72ZM32,88h72v72H32Zm88,72V88h96a24,24,0,0,1,24,24v48Z"/></symbol>
+<symbol id="i-ducha" viewBox="0 0 256 256"><path d="M184,72,161.91,201.31a8,8,0,0,1-13.54,4.34l-98-98a8,8,0,0,1,4.34-13.54Z" class="ico-capa"/><path d="M64,236a12,12,0,1,1-12-12A12,12,0,0,1,64,236Zm20-44a12,12,0,1,0,12,12A12,12,0,0,0,84,192Zm-64,0a12,12,0,1,0,12,12A12,12,0,0,0,20,192Zm32-32a12,12,0,1,0,12,12A12,12,0,0,0,52,160ZM256,40a8,8,0,0,1-8,8H219.31L191.46,75.86,169.8,202.65a16,16,0,0,1-27.09,8.66l-98-98a16,16,0,0,1,8.69-27.1L180.14,64.54l30.2-30.2A8,8,0,0,1,216,32h32A8,8,0,0,1,256,40ZM174.21,81.79,56,102l98,98Z"/></symbol>
+<symbol id="i-escalera" viewBox="0 0 256 256"><path d="M208,40V96H152v40H104v40H48V40a8,8,0,0,1,8-8H200A8,8,0,0,1,208,40Z" class="ico-capa"/><path d="M200,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V40A16,16,0,0,0,200,24ZM152,144h48v24H112V144Zm8-16V104h40v24Zm40-88V88H152a8,8,0,0,0-8,8v32H104a8,8,0,0,0-8,8v32H56V40Zm0,176H56V184H200v32Z"/></symbol>
+<symbol id="i-llegar" viewBox="0 0 256 256"><path d="M200,40V216H40a16,16,0,0,1-16-16V56A16,16,0,0,1,40,40Z" class="ico-capa"/><path d="M141.66,133.66l-40,40a8,8,0,0,1-11.32-11.32L116.69,136H24a8,8,0,0,1,0-16h92.69L90.34,93.66a8,8,0,0,1,11.32-11.32l40,40A8,8,0,0,1,141.66,133.66ZM200,32H136a8,8,0,0,0,0,16h56V208H136a8,8,0,0,0,0,16h64a8,8,0,0,0,8-8V40A8,8,0,0,0,200,32Z"/></symbol>
+<symbol id="i-salir" viewBox="0 0 256 256"><path d="M224,56V200a16,16,0,0,1-16,16H48V40H208A16,16,0,0,1,224,56Z" class="ico-capa"/><path d="M120,216a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8h64a8,8,0,0,1,0,16H56V208h56A8,8,0,0,1,120,216Zm109.66-93.66-40-40a8,8,0,0,0-11.32,11.32L204.69,120H112a8,8,0,0,0,0,16h92.69l-26.35,26.34a8,8,0,0,0,11.32,11.32l40-40A8,8,0,0,0,229.66,122.34Z"/></symbol>
+<symbol id="i-mascota" viewBox="0 0 256 256"><path d="M232,108a20,20,0,1,1-20-20A20,20,0,0,1,232,108ZM64,108a20,20,0,1,0-20,20A20,20,0,0,0,64,108ZM92,80A20,20,0,1,0,72,60,20,20,0,0,0,92,80Zm72,0a20,20,0,1,0-20-20A20,20,0,0,0,164,80Zm19.24,75.85A43.46,43.46,0,0,1,162.57,130a36,36,0,0,0-69.14,0,43.49,43.49,0,0,1-20.67,25.9,32,32,0,0,0,27.73,57.62,72.49,72.49,0,0,1,55,0,32,32,0,0,0,27.73-57.62Z" class="ico-capa"/><path d="M212,80a28,28,0,1,0,28,28A28,28,0,0,0,212,80Zm0,40a12,12,0,1,1,12-12A12,12,0,0,1,212,120ZM72,108a28,28,0,1,0-28,28A28,28,0,0,0,72,108ZM44,120a12,12,0,1,1,12-12A12,12,0,0,1,44,120ZM92,88A28,28,0,1,0,64,60,28,28,0,0,0,92,88Zm0-40A12,12,0,1,1,80,60,12,12,0,0,1,92,48Zm72,40a28,28,0,1,0-28-28A28,28,0,0,0,164,88Zm0-40a12,12,0,1,1-12,12A12,12,0,0,1,164,48Zm23.12,100.86a35.3,35.3,0,0,1-16.87-21.14,44,44,0,0,0-84.5,0A35.25,35.25,0,0,1,69,148.82,40,40,0,0,0,88,224a39.48,39.48,0,0,0,15.52-3.13,64.09,64.09,0,0,1,48.87,0,40,40,0,0,0,34.73-72ZM168,208a24,24,0,0,1-9.45-1.93,80.14,80.14,0,0,0-61.19,0,24,24,0,0,1-20.71-43.26,51.22,51.22,0,0,0,24.46-30.67,28,28,0,0,1,53.78,0,51.27,51.27,0,0,0,24.53,30.71A24,24,0,0,1,168,208Z"/></symbol>
+<symbol id="i-calendario" viewBox="0 0 256 256"><path d="M216,48V88H40V48a8,8,0,0,1,8-8H208A8,8,0,0,1,216,48Z" class="ico-capa"/><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z"/></symbol>
+<symbol id="i-llave" viewBox="0 0 256 256"><path d="M232,98.36C230.73,136.92,198.67,168,160.09,168a71.68,71.68,0,0,1-26.92-5.17h0L120,176H96v24H72v24H40a8,8,0,0,1-8-8V187.31a8,8,0,0,1,2.34-5.65l58.83-58.83h0A71.68,71.68,0,0,1,88,95.91c0-38.58,31.08-70.64,69.64-71.87A72,72,0,0,1,232,98.36Z" class="ico-capa"/><path d="M216.57,39.43A80,80,0,0,0,83.91,120.78L28.69,176A15.86,15.86,0,0,0,24,187.31V216a16,16,0,0,0,16,16H72a8,8,0,0,0,8-8V208H96a8,8,0,0,0,8-8V184h16a8,8,0,0,0,5.66-2.34l9.56-9.57A79.73,79.73,0,0,0,160,176h.1A80,80,0,0,0,216.57,39.43ZM224,98.1c-1.09,34.09-29.75,61.86-63.89,61.9H160a63.7,63.7,0,0,1-23.65-4.51,8,8,0,0,0-8.84,1.68L116.69,168H96a8,8,0,0,0-8,8v16H72a8,8,0,0,0-8,8v16H40V187.31l58.83-58.82a8,8,0,0,0,1.68-8.84A63.72,63.72,0,0,1,96,95.92c0-34.14,27.81-62.8,61.9-63.89A64,64,0,0,1,224,98.1ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></symbol>
+<symbol id="i-tel" viewBox="0 0 256 256"><path d="M223.94,174.08A48.33,48.33,0,0,1,176,216,136,136,0,0,1,40,80,48.33,48.33,0,0,1,81.92,32.06a8,8,0,0,1,8.3,4.8l21.13,47.2a8,8,0,0,1-.66,7.53L89.32,117a7.93,7.93,0,0,0-.54,7.81c8.27,16.93,25.77,34.22,42.75,42.41a7.92,7.92,0,0,0,7.83-.59l25-21.3a8,8,0,0,1,7.59-.69l47.16,21.13A8,8,0,0,1,223.94,174.08Z" class="ico-capa"/><path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z"/></symbol>
+<symbol id="i-correo" viewBox="0 0 256 256"><path d="M224,56l-96,88L32,56Z" class="ico-capa"/><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 256 256"><path d="M128,24a80,80,0,0,0-80,80c0,72,80,128,80,128s80-56,80-128A80,80,0,0,0,128,24Zm0,112a32,32,0,1,1,32-32A32,32,0,0,1,128,136Z" class="ico-capa"/><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></symbol>
+<symbol id="i-ruta" viewBox="0 0 256 256"><path d="M224,200a24,24,0,1,1-24-24A24,24,0,0,1,224,200Z" class="ico-capa"/><path d="M200,168a32.06,32.06,0,0,0-31,24H72a32,32,0,0,1,0-64h96a40,40,0,0,0,0-80H72a8,8,0,0,0,0,16h96a24,24,0,0,1,0,48H72a48,48,0,0,0,0,96h97a32,32,0,1,0,31-40Zm0,48a16,16,0,1,1,16-16A16,16,0,0,1,200,216Z"/></symbol>
+<symbol id="i-monte" viewBox="0 0 256 256"><path d="M144,52a20,20,0,1,1,20,20A20,20,0,0,1,144,52Zm49.44,55.92a8,8,0,0,0-13.77,0l-33,55.75-21-35.67H50.35L8,200H248Z" class="ico-capa"/><path d="M164,80a28,28,0,1,0-28-28A28,28,0,0,0,164,80Zm0-40a12,12,0,1,1-12,12A12,12,0,0,1,164,40Zm90.88,155.92-54.56-92.08A15.87,15.87,0,0,0,186.55,96h0a15.85,15.85,0,0,0-13.76,7.84L146.63,148l-44.84-76.1a16,16,0,0,0-27.58,0L1.11,195.94A8,8,0,0,0,8,208H248a8,8,0,0,0,6.88-12.08ZM88,80l23.57,40H64.43ZM22,192l33-56h66l33,56Zm150.57,0-16.66-28.28L186.55,112,234,192Z"/></symbol>
+<symbol id="i-sol" viewBox="0 0 256 256"><path d="M192,144a64.33,64.33,0,0,1-2,16H66a64,64,0,1,1,126-16Z" class="ico-capa"/><path d="M240,152H199.55a73.54,73.54,0,0,0,.45-8,72,72,0,0,0-144,0,73.54,73.54,0,0,0,.45,8H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM72,144a56,56,0,1,1,111.41,8H72.59A56.13,56.13,0,0,1,72,144Zm144,56a8,8,0,0,1-8,8H48a8,8,0,0,1,0-16H208A8,8,0,0,1,216,200ZM72.84,43.58a8,8,0,0,1,14.32-7.16l8,16a8,8,0,0,1-14.32,7.16Zm-56,48.84a8,8,0,0,1,10.74-3.57l16,8a8,8,0,0,1-7.16,14.31l-16-8A8,8,0,0,1,16.84,92.42Zm192,15.16a8,8,0,0,1,3.58-10.73l16-8a8,8,0,1,1,7.16,14.31l-16,8a8,8,0,0,1-10.74-3.58Zm-48-55.16,8-16a8,8,0,0,1,14.32,7.16l-8,16a8,8,0,1,1-14.32-7.16Z"/></symbol>
+<symbol id="i-coche" viewBox="0 0 256 256"><path d="M224,112H32L61.89,44.75A8,8,0,0,1,69.2,40H186.8a8,8,0,0,1,7.31,4.75Z" class="ico-capa"/><path d="M240,104H229.2L201.42,41.5A16,16,0,0,0,186.8,32H69.2a16,16,0,0,0-14.62,9.5L26.8,104H16a8,8,0,0,0,0,16h8v80a16,16,0,0,0,16,16H64a16,16,0,0,0,16-16V184h96v16a16,16,0,0,0,16,16h24a16,16,0,0,0,16-16V120h8a8,8,0,0,0,0-16ZM69.2,48H186.8l24.89,56H44.31ZM216,200H192V176a8,8,0,0,0-8-8H72a8,8,0,0,0-8,8v24H40V120H216Z"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 256 256"><path d="M238.2,87.69l-104,125.43a8,8,0,0,1-12.3,0L17.8,87.69a7.79,7.79,0,0,1,1.31-11.21,180.75,180.75,0,0,1,217.78,0A7.79,7.79,0,0,1,238.2,87.69Z" class="ico-capa"/><path d="M247.89,80.91a15.93,15.93,0,0,0-6.17-10.81A186.67,186.67,0,0,0,128,32,186.67,186.67,0,0,0,14.28,70.1,15.93,15.93,0,0,0,8.11,80.91,15.65,15.65,0,0,0,11.65,92.8l104,125.43A15.93,15.93,0,0,0,128,224h0a15.93,15.93,0,0,0,12.31-5.77l104-125.43A15.65,15.65,0,0,0,247.89,80.91ZM128,208,24.09,82.74A170.76,170.76,0,0,1,128,48,170.76,170.76,0,0,1,231.91,82.74Z"/></symbol>
+<symbol id="i-toalla" viewBox="0 0 256 256"><path d="M247.11,78.77l-19.27,36.81a8.44,8.44,0,0,1-7.5,4.42H192V40l51.78,28.25A7.81,7.81,0,0,1,247.11,78.77Zm-238.22,0,19.27,36.81a8.44,8.44,0,0,0,7.5,4.42H64V40L12.22,68.25A7.81,7.81,0,0,0,8.89,78.77Z" class="ico-capa"/><path d="M247.59,61.22,195.83,33A8,8,0,0,0,192,32H160a8,8,0,0,0-8,8,24,24,0,0,1-48,0,8,8,0,0,0-8-8H64a8,8,0,0,0-3.84,1L8.41,61.22A15.76,15.76,0,0,0,1.82,82.48l19.27,36.81A16.37,16.37,0,0,0,35.67,128H56v80a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V128h20.34a16.37,16.37,0,0,0,14.58-8.71l19.27-36.81A15.76,15.76,0,0,0,247.59,61.22ZM35.67,112a.62.62,0,0,1-.41-.13L16.09,75.26,56,53.48V112ZM184,208H72V48h16.8a40,40,0,0,0,78.38,0H184Zm36.75-96.14a.55.55,0,0,1-.41.14H200V53.48l39.92,21.78Z"/></symbol>
+<symbol id="i-aseo" viewBox="0 0 256 256"><path d="M167.92,222.87A8,8,0,0,1,160,232H96a8,8,0,0,1-7.92-9.13l4.34-30.36h0a88.21,88.21,0,0,0,71.14,0h0ZM184,32H72a8,8,0,0,0-8,8v72H192V40A8,8,0,0,0,184,32Z" class="ico-capa"/><path d="M120,64a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h16A8,8,0,0,1,120,64Zm52.32,133.14,3.52,24.6A16,16,0,0,1,160,240H96a16,16,0,0,1-15.84-18.26l3.52-24.6A96.09,96.09,0,0,1,32,112a8,8,0,0,1,8-8H56V40A16,16,0,0,1,72,24H184a16,16,0,0,1,16,16v64h16a8,8,0,0,1,8,8A96.09,96.09,0,0,1,172.32,197.14ZM72,104H184V40H72Zm85.07,99.5a96.15,96.15,0,0,1-58.14,0L96,224h64ZM207.6,120H48.4a80,80,0,0,0,159.2,0Z"/></symbol>
+<symbol id="i-registro" viewBox="0 0 256 256"><path d="M232,128c0,12.51-17.82,21.95-22.68,33.69-4.68,11.32,1.42,30.65-7.78,39.85s-28.53,3.1-39.85,7.78C150,214.18,140.5,232,128,232s-22-17.82-33.69-22.68c-11.32-4.68-30.65,1.42-39.85-7.78s-3.1-28.53-7.78-39.85C41.82,150,24,140.5,24,128s17.82-22,22.68-33.69C51.36,83,45.26,63.66,54.46,54.46S83,51.36,94.31,46.68C106.05,41.82,115.5,24,128,24S150,41.82,161.69,46.68c11.32,4.68,30.65-1.42,39.85,7.78s3.1,28.53,7.78,39.85C214.18,106.05,232,115.5,232,128Z" class="ico-capa"/><path d="M225.86,102.82c-3.77-3.94-7.67-8-9.14-11.57-1.36-3.27-1.44-8.69-1.52-13.94-.15-9.76-.31-20.82-8-28.51s-18.75-7.85-28.51-8c-5.25-.08-10.67-.16-13.94-1.52-3.56-1.47-7.63-5.37-11.57-9.14C146.28,23.51,138.44,16,128,16s-18.27,7.51-25.18,14.14c-3.94,3.77-8,7.67-11.57,9.14C88,40.64,82.56,40.72,77.31,40.8c-9.76.15-20.82.31-28.51,8S41,67.55,40.8,77.31c-.08,5.25-.16,10.67-1.52,13.94-1.47,3.56-5.37,7.63-9.14,11.57C23.51,109.72,16,117.56,16,128s7.51,18.27,14.14,25.18c3.77,3.94,7.67,8,9.14,11.57,1.36,3.27,1.44,8.69,1.52,13.94.15,9.76.31,20.82,8,28.51s18.75,7.85,28.51,8c5.25.08,10.67.16,13.94,1.52,3.56,1.47,7.63,5.37,11.57,9.14C109.72,232.49,117.56,240,128,240s18.27-7.51,25.18-14.14c3.94-3.77,8-7.67,11.57-9.14,3.27-1.36,8.69-1.44,13.94-1.52,9.76-.15,20.82-.31,28.51-8s7.85-18.75,8-28.51c.08-5.25.16-10.67,1.52-13.94,1.47-3.56,5.37-7.63,9.14-11.57C232.49,146.28,240,138.44,240,128S232.49,109.73,225.86,102.82Zm-11.55,39.29c-4.79,5-9.75,10.17-12.38,16.52-2.52,6.1-2.63,13.07-2.73,19.82-.1,7-.21,14.33-3.32,17.43s-10.39,3.22-17.43,3.32c-6.75.1-13.72.21-19.82,2.73-6.35,2.63-11.52,7.59-16.52,12.38S132,224,128,224s-9.15-4.92-14.11-9.69-10.17-9.75-16.52-12.38c-6.1-2.52-13.07-2.63-19.82-2.73-7-.1-14.33-.21-17.43-3.32s-3.22-10.39-3.32-17.43c-.1-6.75-.21-13.72-2.73-19.82-2.63-6.35-7.59-11.52-12.38-16.52S32,132,32,128s4.92-9.15,9.69-14.11,9.75-10.17,12.38-16.52c2.52-6.1,2.63-13.07,2.73-19.82.1-7,.21-14.33,3.32-17.43S70.51,56.9,77.55,56.8c6.75-.1,13.72-.21,19.82-2.73,6.35-2.63,11.52-7.59,16.52-12.38S124,32,128,32s9.15,4.92,14.11,9.69,10.17,9.75,16.52,12.38c6.1,2.52,13.07,2.63,19.82,2.73,7,.1,14.33.21,17.43,3.32s3.22,10.39,3.32,17.43c.1,6.75.21,13.72,2.73,19.82,2.63,6.35,7.59,11.52,12.38,16.52S224,124,224,128,219.08,137.15,214.31,142.11ZM173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34Z"/></symbol>
+<symbol id="i-fuera" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol>
+<symbol id="i-cerrar" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol>
+<symbol id="i-izquierda" viewBox="0 0 256 256"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></symbol>
+<symbol id="i-derecha" viewBox="0 0 256 256"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></symbol>
+<symbol id="i-ampliar" viewBox="0 0 256 256"><path d="M216,48V96a8,8,0,0,1-16,0V67.31l-50.34,50.35a8,8,0,0,1-11.32-11.32L188.69,56H160a8,8,0,0,1,0-16h48A8,8,0,0,1,216,48ZM106.34,138.34,56,188.69V160a8,8,0,0,0-16,0v48a8,8,0,0,0,8,8H96a8,8,0,0,0,0-16H67.31l50.35-50.34a8,8,0,0,0-11.32-11.32Z"/></symbol>
+</svg>
+<!-- /ICONOS -->
+
+<script src="js/config.js?v=1"></script>
+<script src="js/main.js?v=1" defer></script>
+<script src="js/reserva.js?v=1" defer></script>
+<script type="module" src="js/mundo/arranque.js?v=1"></script>
+<script type="module" src="js/dentro.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+ "foto": "ref/origen/web/apartamentos-exterior1.jpg",
+ "pos": [6.95, 1.6, 11.95],
+ "mira": [2.15, 3.4, 3.82],
+ "fov": 41.5,
+ "aspecto": 1.33333,
+ "ancho": 640,
+ "alto": 480,
+ "alabeo_grados": 0,
+ "provisional": true,
+ "nota": "PROVISIONAL del agente Mundo, a ojo, hasta que Casa entregue data/casa-foto.json. Marco de data/casa-huella.json (x este, y arriba desde la cota del suelo al pie de la fachada SE, z sur). fov = campo VERTICAL en grados (como THREE.PerspectiveCamera), supuesto de la Panasonic DMC-FZ50 a 35 mm equivalentes (54° en horizontal, 4:3). Cámara en la normal de la fachada SE (149°), a 9,5 m de su punto medio, a 1,6 m del suelo y mirando 6° hacia arriba."
+}

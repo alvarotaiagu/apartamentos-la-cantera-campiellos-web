@@ -1,0 +1,138 @@
+{
+ "desde": {
+  "nombre": "Apartamentos La Cantera (Campiellos, Sobrescobio)",
+  "lat": 43.2315711,
+  "lon": -5.4621074,
+  "fuente": "data/casa-huella.json (Catastro)"
+ },
+ "fecha": "2026-12-09",
+ "fuente": "Rutas en coche de OSRM (router.project-osrm.org) con datos de OpenStreetMap (ODbL). Los minutos son los de OSRM: en carretera de montaña, decir «unos».",
+ "sitios": [
+  {
+   "id": "rioseco",
+   "nombre": "Rioseco",
+   "km": 1.6,
+   "minutos": 3,
+   "lat": 43.221358,
+   "lon": -5.455788,
+   "nota": "capital de Sobrescobio; de aquí sube la SC-1",
+   "osm": {
+    "id": "node/84763126",
+    "name": "Rusecu / Rioseco",
+    "name:es": "Rioseco",
+    "name:ast": "Rusecu"
+   }
+  },
+  {
+   "id": "pola",
+   "nombre": "Pola de Laviana",
+   "km": 12.7,
+   "minutos": 15,
+   "lat": 43.245228,
+   "lon": -5.564926,
+   "nota": "la entrada de la ruta de «Cómo llegar» (AS-117)",
+   "osm": {
+    "id": "node/31514811",
+    "name": "Pola de Laviana",
+    "name:es": null,
+    "name:ast": null
+   }
+  },
+  {
+   "id": "tanes",
+   "nombre": "Embalse de Tanes",
+   "km": 8.0,
+   "minutos": 9,
+   "lat": 43.204188,
+   "lon": -5.401408,
+   "nota": "el embalse (OSRM va a la carretera más cercana a su centro)",
+   "osm": {
+    "id": "way/10110093",
+    "name": "Embalse de Tanes",
+    "name:es": null,
+    "name:ast": null
+   }
+  },
+  {
+   "id": "soto",
+   "nombre": "Soto de Agues",
+   "km": 5.3,
+   "minutos": 9,
+   "lat": 43.201999,
+   "lon": -5.467386,
+   "nota": "de aquí sale la Ruta del Alba",
+   "osm": {
+    "id": "node/2666394583",
+    "name": "Soto de Agues",
+    "name:es": null,
+    "name:ast": null
+   }
+  },
+  {
+   "id": "campo",
+   "nombre": "Campo de Caso",
+   "km": 15.1,
+   "minutos": 16,
+   "lat": 43.182482,
+   "lon": -5.344375,
+   "nota": "capital de Caso",
+   "osm": {
+    "id": "node/84763133",
+    "name": "El Campu",
+    "name:es": "Campo de Caso",
+    "name:ast": "El Campu"
+   }
+  },
+  {
+   "id": "oviedo",
+   "nombre": "Oviedo",
+   "km": 50.0,
+   "minutos": 47,
+   "lat": 43.361863,
+   "lon": -5.848358,
+   "nota": "la ciudad",
+   "osm": {
+    "id": "node/493395619",
+    "name": "Oviedo / Uviéu",
+    "name:es": "Oviedo",
+    "name:ast": "Uviéu"
+   }
+  },
+  {
+   "id": "gijon",
+   "nombre": "Gijón",
+   "km": 60.1,
+   "minutos": 52,
+   "lat": 43.544942,
+   "lon": -5.66275,
+   "nota": "la ciudad",
+   "osm": {
+    "id": "node/529391484",
+    "name": "Gijón / Xixón",
+    "name:es": "Gijón",
+    "name:ast": "Xixón"
+   }
+  },
+  {
+   "id": "aeropuerto",
+   "nombre": "Aeropuerto de Asturias",
+   "km": 84.2,
+   "minutos": 68,
+   "lat": 43.561599,
+   "lon": -6.033074,
+   "nota": "OVD",
+   "osm": {
+    "id": "way/35951935",
+    "name": "Aeropuerto de Asturias",
+    "name:es": "Aeropuerto de Asturias",
+    "name:ast": "Aeropuertu d'Asturies"
+   }
+  }
+ ],
+ "ruta": {
+  "ref": "PR.AS-123",
+  "nombre": "Picu la Xamoca",
+  "encontrada": false,
+  "nota": "No está en OpenStreetMap como relación de ruta (consulta en ref/raw/mundo-osm-pr-as123.json): la web se queda con lo de su ficha."
+ }
+}

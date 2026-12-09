@@ -1,0 +1,6 @@
+pruebas/
+node_modules/
+*.log
+ref/
+ENCARGO.md
+PENDIENTES.md

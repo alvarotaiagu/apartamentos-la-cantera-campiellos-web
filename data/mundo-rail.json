@@ -1,0 +1,197 @@
+{
+ "nota": "Paradas del raíl de la cámara (Mundo). Metros desde la casa: x este, z sur; y sobre la cota del solar (y = 0, el suelo al pie de la fachada SE) o «sobre» = metros sobre el suelo en ese punto; «rumbo»/«d» desde el centroide de la huella (o desde «desde»). La parada 2 es la cámara de data/casa-foto.json. Lo lee scripts/terreno.py.",
+ "puntos": [
+  {
+   "parada": 0,
+   "xz": [
+    16.41,
+    5.75
+   ],
+   "sobre": 1.7,
+   "mira": [
+    2.78,
+    3.8,
+    3.44
+   ],
+   "nota": "desde la calleja, al NE de la casa (como apartamentos-exterior6): la fachada de las galerías a la derecha, el hórreo enfrente y el monte (Faltiñoso) detrás"
+  },
+  {
+   "xz": [
+    24,
+    24
+   ],
+   "y": 14,
+   "mira": [
+    0,
+    4,
+    2
+   ]
+  },
+  {
+   "xz": [
+    60,
+    140
+   ],
+   "y": 70,
+   "mira": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "rumbo": 165,
+   "d": 900,
+   "sobre": 260,
+   "mira": [
+    -150,
+    -60,
+    250
+   ]
+  },
+  {
+   "parada": 1,
+   "rumbo": 162,
+   "d": 2300,
+   "sobre": 330,
+   "mira": [
+    -350,
+    -150,
+    450
+   ]
+  },
+  {
+   "rumbo": 150,
+   "d": 700,
+   "sobre": 160,
+   "mira": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "rumbo": 140,
+   "d": 160,
+   "sobre": 45,
+   "mira": [
+    0,
+    4,
+    0
+   ]
+  },
+  {
+   "xz": [
+    14,
+    36
+   ],
+   "y": 7,
+   "mira": [
+    1.5,
+    4,
+    3
+   ]
+  },
+  {
+   "xz": [
+    8.5,
+    17.5
+   ],
+   "y": 2.8,
+   "mira": [
+    1.2,
+    3.9,
+    2.6
+   ]
+  },
+  {
+   "foto": true
+  },
+  {
+   "parada": 3,
+   "xz": [
+    4.5,
+    7.7
+   ],
+   "sobre": 1.55,
+   "mira": [
+    2.15,
+    1.7,
+    3.82
+   ]
+  },
+  {
+   "xz": [
+    6,
+    14
+   ],
+   "y": 12,
+   "mira": [
+    0,
+    6,
+    0
+   ]
+  },
+  {
+   "parada": 4,
+   "xz": [
+    -2.5,
+    -3.5
+   ],
+   "y": 15.5,
+   "mira_rumbo": 165,
+   "mira_grados": -9
+  },
+  {
+   "xz": [
+    -2,
+    10
+   ],
+   "y": 8,
+   "mira": [
+    6,
+    3,
+    2
+   ]
+  },
+  {
+   "parada": 5,
+   "xz": [
+    -0.56,
+    12.45
+   ],
+   "sobre": 1.65,
+   "mira": [
+    4.32,
+    3.0,
+    3.1
+   ],
+   "nota": "en la calleja, al SO, entre la casa y el hórreo, mirando al NE por delante de la fachada (como cabecera-01), con la luz de la tarde"
+  },
+  {
+   "xz": [
+    4,
+    13
+   ],
+   "sobre": 3,
+   "mira": [
+    2,
+    4,
+    3
+   ]
+  },
+  {
+   "parada": 6,
+   "xz": [
+    12,
+    18.5
+   ],
+   "sobre": 2.4,
+   "mira": [
+    2.1,
+    3.8,
+    3.8
+   ]
+  }
+ ]
+}

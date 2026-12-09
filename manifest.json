@@ -1,0 +1,10 @@
+{
+  "name": "Apartamentos La Cantera · Campiellos, Sobrescobio",
+  "short_name": "La Cantera",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#151b23",
+  "theme_color": "#161c24",
+  "lang": "es",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

@@ -1,0 +1,48 @@
+{
+ "nota": "Lo que se sabe de los vecinos de La Cantera 134 y del hórreo de enfrente, para el pueblo 3D (agente Mundo). Medido o visto en las fotos de su web (ref/origen/web/) y en la ortofoto PNOA (ref/catastro-orto/). Las alturas son a ojo por foto (deducidas). Los huecos (ventanas y puertas) de los vecinos son genéricos: no están medidos.",
+ "horreo": {
+  "catastro": "000117300UN08G",
+  "nombre": "el hórreo de enfrente (al SSO, cruzando la calleja)",
+  "pegollos": 4,
+  "pegollo": 1.5,
+  "muela": 0.2,
+  "trabes": 0.28,
+  "caja": 1.9,
+  "vuelo": 0.7,
+  "pendiente": 0.6,
+  "madera": "#4f3b2a",
+  "piedra": "#9d978b",
+  "fuente": "fotos apartamentos-exterior6 y cabecera-03 (desde el NE: cuatro pegollos de piedra con su muela, caja de tablas oscuras, tejado de teja a cuatro aguas con mucho vuelo) y la ortofoto PNOA (cubierta cuadrada); planta del Catastro (parcela 000117300, 30 m² con el vuelo)",
+  "deducido": "alturas a ojo por la foto (puerta de la casa = 2,0 m de escala); la caja es 1,2 m más estrecha que la planta del Catastro (que mide el tejado)"
+ },
+ "vecinos": [
+  {
+   "catastro": "000104500UN08G",
+   "nombre": "la casa de al lado, al NE (la de la torre)",
+   "bajo": "piedra",
+   "alto": "amarillo",
+   "balcon": {"planta": 1, "cara": 149, "fondo": 0.95, "alto": 1.0},
+   "porche": true,
+   "alero": 0.9,
+   "por_que": "apartamentos-exterior3 y cabecera-01 (desde el SO): planta baja de piedra con un porche de madera, balcón corrido de madera con balaustres en la primera planta, revoco amarillo, y una torre de tres plantas con tejado propio (Catastro: parte 2 de 3 plantas)"
+  },
+  {
+   "catastro": "000104700UN08G",
+   "nombre": "la casa de al lado, al SO",
+   "bajo": "revoco",
+   "alto": "revoco",
+   "balcon": {"planta": 1, "cara": 149, "fondo": 0.85, "alto": 1.0},
+   "alero": 0.8,
+   "por_que": "apartamentos-exterior6 y cabecera-03 (desde el NE): revoco blanco con balcón de madera en la primera planta y farol de pared"
+  },
+  {
+   "catastro": "000104400UN08G",
+   "nombre": "la siguiente de la hilera, al NE",
+   "bajo": "piedra",
+   "alto": "madera",
+   "balcon": {"planta": 1, "cara": 149, "fondo": 0.9, "alto": 1.0},
+   "alero": 0.9,
+   "por_que": "apartamentos-exterior3 y cabecera-01: más arriba en la calleja, casas de piedra con balcones y galerías de madera oscura y un paso cubierto al final"
+  }
+ ]
+}

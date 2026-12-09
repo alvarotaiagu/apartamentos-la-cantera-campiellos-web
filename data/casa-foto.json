@@ -1,0 +1,28 @@
+{
+ "foto": "ref/origen/web/apartamentos-exterior2.jpg",
+ "pos": [
+  5.9,
+  1.538,
+  10.535
+ ],
+ "mira": [
+  0.982,
+  3.926,
+  2.162
+ ],
+ "fov": 51.282,
+ "aspecto": 1.33333,
+ "ancho": 640,
+ "alto": 480,
+ "alabeo_grados": -0.54,
+ "marco": "el de data/casa-huella.json: metros desde su origen, x este, y arriba, z sur; y = 0 = suelo al pie de la fachada SE (= y = 0 del grupo de crearCasa)",
+ "fov_es": "vertical, en grados (THREE.PerspectiveCamera.fov); punto principal en el centro de la foto",
+ "rumbo_grados": 329.57,
+ "cabeceo_grados": 13.82,
+ "distancia_al_muro_m": 7.69,
+ "altura_sobre_el_suelo_m": 1.54,
+ "u_m": 4.52,
+ "focal_px": 500.0,
+ "como": "vertical por la fuga de las verticales (LSD + RANSAC); orientación del muro por la homografía entre exterior2 y exterior1 (SIFT, 325 puntos en la mampostería); focal 500 px a 640 (la de las fugas de los escorzos de la misma cámara: la EXIF dice 35 mm eq. pero llevaba un conversor gran angular); escala por el largo del muro SE del Catastro (9,55 m entre las dos bajantes de las esquinas). Ver CASA.md («La cámara»). Incertidumbre: focal ±3 % y escala ±2 % → la cámara se mueve ±0,3 m hacia o desde el muro; el encaje de la fachada no cambia.",
+ "medido": "2026-12-09"
+}

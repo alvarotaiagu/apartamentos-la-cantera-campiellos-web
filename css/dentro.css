@@ -1,0 +1,50 @@
+/* «La casa por dentro» (Casa: js/dentro.js + data/casa-abierta.json). Esquema SIN PLANO: el aviso va siempre a la vista.
+   Las variables son de Web (css/estilo.css): aquí solo se leen. El sitio de la figura en la hoja lo pone Web (.dentro). */
+.dentro-cabeza { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1.6rem; margin-bottom: 1rem; }
+.dentro-tit { margin: 0; font-size: clamp(1.6rem, 2.9vw, 2.3rem); font-weight: 650; line-height: 1.05; letter-spacing: -.02em; }
+.dentro-aviso { margin: 0; max-width: 46rem; font-size: .92rem; color: var(--tinta-suave); }
+.dentro-aviso strong { font-weight: 600; color: var(--tinta); }
+.dentro-aviso span { color: var(--acento-texto); }
+
+/* el lienzo: el hueco se reserva desde el principio (la página no salta cuando llega el 3D) */
+.dentro-lienzo {
+  position: relative; aspect-ratio: 16 / 9; overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 40%, var(--pano), var(--papel-2));
+  border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea);
+}
+.dentro:not(.con-3d) .dentro-lienzo::after {
+  content: 'Montando la casa…'; position: absolute; inset: 0; display: grid; place-items: center;
+  font-size: .9rem; color: var(--tinta-suave);
+}
+.dentro-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; }
+.dentro-canvas.girando { cursor: grabbing; }
+
+/* los rótulos: botones de verdad encima del lienzo, solo los del apartamento elegido */
+.dentro-rotulos { position: absolute; inset: 0; pointer-events: none; }
+.dentro-rotulo {
+  position: absolute; left: 0; top: 0; pointer-events: auto; cursor: pointer; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: .34rem .7rem .34rem .55rem; font: inherit; font-size: .8rem; font-weight: 600; line-height: 1.1;
+  color: var(--tinta); background: rgb(245 246 245 / .94); border: 1px solid var(--madera-oscura); border-radius: 999px;
+  box-shadow: 0 1px 0 rgb(27 34 43 / .12);
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.dentro-rotulo::before { content: ''; width: .45rem; height: .45rem; border-radius: 50%; background: var(--madera); flex: none; }
+.dentro-rotulo:hover, .dentro-rotulo.es-resaltada { background: var(--madera-oscura); color: var(--sobre-acento); border-color: var(--madera-oscura); }
+.dentro-rotulo:hover::before, .dentro-rotulo.es-resaltada::before { background: var(--luz); }
+/* el aseo: no sale en ninguna foto (no es un botón; se dice, sin esconderlo) */
+.dentro-rotulo--sin { cursor: default; font-weight: 500; color: var(--tinta-suave); border-style: dashed; border-color: var(--tinta-suave); }
+.dentro-rotulo--sin::before { background: transparent; border: 1px dashed currentColor; }
+.dentro-rotulo--sin:hover { background: rgb(245 246 245 / .94); color: var(--tinta-suave); border-color: var(--tinta-suave); }
+.dentro-rotulo[hidden] { display: none; }
+
+.dentro-pie { margin-top: .7rem; font-size: .88rem; color: var(--tinta-suave); }
+
+@media (max-width: 760px) {
+  .dentro-lienzo { aspect-ratio: 4 / 5; margin: 0 calc(-1 * var(--margen)); border-left: 0; border-right: 0; }
+  .dentro-rotulo { font-size: .76rem; padding: .3rem .6rem .3rem .5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dentro-rotulo { transition: none; }
+}
+html.sobria .dentro-lienzo { background: var(--papel); }

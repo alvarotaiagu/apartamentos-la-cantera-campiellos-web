@@ -1,0 +1,499 @@
+{
+ "nota": "Generado por scripts/casa-medidas.py (medidas en la lámina de exterior2 → reales). Ver CASA.md.",
+ "marco": {
+  "esquinaSO": [
+   -1.938,
+   6.276
+  ],
+  "dir": [
+   0.857,
+   -0.515
+  ],
+  "normal": [
+   0.515,
+   0.857
+  ],
+  "ejes": "local: x = u (por el muro SE desde la esquina SO hacia el NE), y arriba desde el suelo al pie de la fachada SE, z = f hacia fuera (SE)"
+ },
+ "planta": {
+  "largo": 9.546,
+  "contorno": [
+   [
+    9.546,
+    -0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    -0.049,
+    -8.863
+   ],
+   [
+    10.77,
+    -9.719
+   ]
+  ],
+  "muro": 0.6,
+  "fuente": "Catastro (huella); grueso del muro supuesto (mampostería)"
+ },
+ "camara": {
+  "u": 4.52,
+  "y": 1.54,
+  "d": 7.69
+ },
+ "lamina": {
+  "S": 120,
+  "u0": -1.0,
+  "u1": 10.6,
+  "y0": -0.6,
+  "y1": 8.0,
+  "png": "ref/raw/casa-lamina-se.png"
+ },
+ "alturas": {
+  "plantaAlta": 3.3,
+  "alero": {
+   "tejaCanto": [
+    6.137,
+    6.339
+   ],
+   "vuelo": 0.62,
+   "vueloHastialSO": 0.45,
+   "muroTope": [
+    6.02,
+    6.12
+   ],
+   "canecillo": {
+    "paso": 0.6,
+    "ancho": 0.11,
+    "alto": 0.13,
+    "primero": 0.18
+   },
+   "tabla": 0.025,
+   "pendiente": {
+    "valor": 0.3,
+    "deducido": true,
+    "razon": "la cubierta no se ve desde ninguna foto (la línea de vista al canto del alero va más pendiente que el faldón); 30 % es lo habitual en teja árabe"
+   },
+   "cumbreraF": {
+    "valor": -5.0,
+    "deducido": true,
+    "razon": "ortofoto PNOA: cambio de luz entre faldones en f ≈ −5,2 (±0,5 m)"
+   },
+   "fuente": "canto de la teja en la lámina (6,54 → 6,76 m de izquierda a derecha) a f = +0,62 por paralaje; el alero sube ~0,2 m hacia el NE (la hilera sigue la ladera)"
+  },
+  "suelo": {
+   "u0": 0.0,
+   "u1": 0.0,
+   "fuente": "pie de la mampostería en la lámina: casi llano a lo largo de la fachada (≤ 8 cm)"
+  }
+ },
+ "fachadaSE": {
+  "huecos": [
+   {
+    "id": "vb1",
+    "tipo": "ventana",
+    "u0": 1.06,
+    "u1": 3.35,
+    "y0": 1.15,
+    "y1": 2.31,
+    "mocheta": 0.36,
+    "carpinteria": {
+     "marco": 0.07,
+     "mainel": {
+      "u": 2.19,
+      "ancho": 0.1
+     },
+     "junquillos_u": [
+      1.63,
+      2.72
+     ],
+     "junquillos_y": [
+      1.57,
+      1.93
+     ],
+     "junquillo": 0.035
+    },
+    "fuente": "lámina de exterior2 (borde de la mampostería = hueco); cuadrícula 4 × 3 contada en exterior1 y exterior2"
+   },
+   {
+    "id": "p1",
+    "tipo": "puerta",
+    "u0": 3.39,
+    "u1": 4.29,
+    "y0": 0.16,
+    "y1": 2.3,
+    "mocheta": 0.35,
+    "partida": 1.21,
+    "fuente": "lámina de exterior2; puerta partida (de cuadra): hoja de arriba y de abajo; en exterior1 la de arriba está abierta"
+   },
+   {
+    "id": "p2",
+    "tipo": "puerta",
+    "u0": 5.5,
+    "u1": 6.41,
+    "y0": 0.15,
+    "y1": 2.3,
+    "mocheta": 0.35,
+    "partida": 1.21,
+    "fuente": "lámina de exterior2"
+   },
+   {
+    "id": "vb2",
+    "tipo": "ventana",
+    "u0": 6.5,
+    "u1": 8.87,
+    "y0": 1.13,
+    "y1": 2.32,
+    "mocheta": 0.36,
+    "carpinteria": {
+     "marco": 0.07,
+     "mainel": {
+      "u": 7.72,
+      "ancho": 0.1
+     },
+     "junquillos_u": [
+      7.11,
+      8.29
+     ],
+     "junquillos_y": [
+      1.57,
+      1.93
+     ],
+     "junquillo": 0.035
+    },
+    "fuente": "lámina de exterior2 (borde de la mampostería = hueco); cuadrícula 4 × 3 contada en exterior1 y exterior2"
+   }
+  ],
+  "alfeizares": [
+   {
+    "u0": 0.89,
+    "u1": 3.37,
+    "y0": 1.02,
+    "y1": 1.14,
+    "vuelo": 0.06
+   },
+   {
+    "u0": 6.47,
+    "u1": 9.08,
+    "y0": 1.0,
+    "y1": 1.12,
+    "vuelo": 0.06
+   }
+  ],
+  "umbrales": [
+   {
+    "u0": 3.32,
+    "u1": 4.36,
+    "y1": 0.17,
+    "vuelo": 0.12
+   },
+   {
+    "u0": 5.43,
+    "u1": 6.48,
+    "y1": 0.16,
+    "vuelo": 0.12
+   }
+  ],
+  "galerias": [
+   {
+    "id": "g1",
+    "f": -0.32,
+    "abertura": [
+     1.06,
+     4.23
+    ],
+    "postes": [
+     0.968,
+     2.02,
+     3.103,
+     4.166
+    ],
+    "finos": [
+     1.51,
+     2.562,
+     3.676
+    ],
+    "filas": {
+     "base": 3.373,
+     "antepecho": [
+      3.373,
+      3.727
+     ],
+     "baja": [
+      3.8,
+      4.144
+     ],
+     "travesano": [
+      4.144,
+      4.332
+     ],
+     "cristal2": [
+      4.436,
+      4.8
+     ],
+     "cristal1": [
+      4.842,
+      5.196
+     ],
+     "luces": [
+      5.248,
+      5.581
+     ],
+     "cabezal": [
+      5.581,
+      5.769
+     ]
+    },
+    "poste": 0.11,
+    "fino": 0.06,
+    "peinazo": 0.05,
+    "fuente": "lámina de exterior2; fondo por paralaje con exterior1 (−0,32 ± 0,1 m: metida en el hueco del muro)"
+   },
+   {
+    "id": "g2",
+    "f": -0.32,
+    "abertura": [
+     5.53,
+     8.83
+    ],
+    "postes": [
+     5.635,
+     6.749,
+     7.864,
+     8.968
+    ],
+    "finos": [
+     6.134,
+     7.27,
+     8.405
+    ],
+    "filas": {
+     "base": 3.373,
+     "antepecho": [
+      3.373,
+      3.727
+     ],
+     "baja": [
+      3.8,
+      4.144
+     ],
+     "travesano": [
+      4.144,
+      4.332
+     ],
+     "cristal2": [
+      4.436,
+      4.8
+     ],
+     "cristal1": [
+      4.842,
+      5.196
+     ],
+     "luces": [
+      5.248,
+      5.581
+     ],
+     "cabezal": [
+      5.581,
+      5.769
+     ]
+    },
+    "poste": 0.11,
+    "fino": 0.06,
+    "peinazo": 0.05,
+    "fuente": "lámina de exterior2; fondo por paralaje con exterior1 (−0,32 ± 0,1 m: metida en el hueco del muro)"
+   }
+  ],
+  "panoTablas": {
+   "u0": 4.23,
+   "u1": 5.53,
+   "y0": 3.3,
+   "y1": 5.62,
+   "f": 0,
+   "tabla": 0.095,
+   "fuente": "lámina; en el plano del muro (paralaje 0)"
+  },
+  "cabezal": {
+   "u0": 0.98,
+   "u1": 8.9,
+   "y0": 5.6,
+   "y1": 5.99,
+   "f": 0,
+   "fuente": "viga oscura sobre galerías y tablas (lámina; paralaje ≈ 0)"
+  },
+  "repisa": {
+   "u0": 1.0,
+   "u1": 8.88,
+   "y0": 3.23,
+   "y1": 3.31,
+   "fuente": "losa gris bajo las galerías (lámina); llega por dentro hasta la galería"
+  },
+  "viga": {
+   "u0": 0.92,
+   "u1": 9.47,
+   "y0": 2.35,
+   "y1": 2.58,
+   "vuelo": 0.05,
+   "fondo": 0.3,
+   "fuente": "lámina; la cara de delante casi en el plano del muro (paralaje −0,02)"
+  },
+  "faroles": [
+   {
+    "u": 3.767,
+    "y0": 2.586,
+    "y1": 2.938,
+    "vuelo": 0.17
+   },
+   {
+    "u": 5.948,
+    "y0": 2.586,
+    "y1": 2.938,
+    "vuelo": 0.17
+   }
+  ],
+  "placaAT": {
+   "u0": 0.52,
+   "u1": 0.9,
+   "y0": 2.32,
+   "y1": 2.73
+  },
+  "contador": {
+   "u0": 0.17,
+   "u1": 0.66,
+   "y0": 1.54,
+   "y1": 2.08
+  },
+  "placaMadera": {
+   "u0": 4.76,
+   "u1": 5.02,
+   "y0": 1.91,
+   "y1": 2.3
+  },
+  "esquinales": [
+   {
+    "u0": 0.0,
+    "u1": 1.06,
+    "nota": "pilastra de sillarejo gris claro en la planta alta (u 0,45–1,06); abajo, mampostería"
+   },
+   {
+    "u0": 8.83,
+    "u1": 9.55
+   }
+  ],
+  "jambas": [
+   {
+    "u0": 4.29,
+    "u1": 4.5
+   },
+   {
+    "u0": 5.3,
+    "u1": 5.5
+   }
+  ],
+  "bajantes": [
+   {
+    "u": -0.06,
+    "arriba": [
+     -0.45,
+     0.55
+    ]
+   },
+   {
+    "u": 9.58,
+    "arriba": [
+     9.75,
+     0.55
+    ]
+   }
+  ]
+ },
+ "chimeneas": [
+  {
+   "u": 0.803,
+   "f": -2.1,
+   "tope": 8.084,
+   "lado": 0.535,
+   "cuerpo": "#8d8378",
+   "remate": "#6e6a66",
+   "fuente": "asoma en exterior2 (u y tope) + mancha en la ortofoto (fondo; la ortofoto va ~0,85 m corrida a lo largo de la hilera respecto al Catastro, la misma en las dos)"
+  },
+  {
+   "u": 9.048,
+   "f": -1.85,
+   "tope": 8.251,
+   "lado": 0.595,
+   "cuerpo": "#8a6a5c",
+   "remate": "#6e6a66",
+   "fuente": "asoma en exterior2 + mancha en la ortofoto junto a la medianera NE"
+  },
+  {
+   "u": 1.4,
+   "f": -7.0,
+   "tope": 8.1,
+   "lado": 0.5,
+   "cuerpo": "#8d8378",
+   "remate": "#6e6a66",
+   "deducido": true,
+   "razon": "mancha oscura con sombra en el faldón de atrás (ortofoto); sin foto: alto y forma supuestos"
+  },
+  {
+   "u": 9.75,
+   "f": -6.8,
+   "tope": 8.25,
+   "lado": 0.5,
+   "cuerpo": "#8d8378",
+   "remate": "#6e6a66",
+   "deducido": true,
+   "razon": "ídem, faldón de atrás junto a la medianera NE"
+  }
+ ],
+ "colores": {
+  "galeria": "#4d4241",
+  "antepecho": "#704d3b",
+  "tablas": "#877264",
+  "puerta": "#7e6045",
+  "marcoVentana": "#6a5038",
+  "viga": "#7c6150",
+  "cabezal": "#3a2c27",
+  "canecillo": "#4a3a30",
+  "tablaAlero": "#6b5444",
+  "cristal": "#9fb6cd",
+  "visillo": "#dfe3e6",
+  "esquinal": "#7c8182",
+  "repisa": "#6a6f70",
+  "alfeizar": "#7a7c81",
+  "farol": "#1d1d1f",
+  "contador": "#a3b2b4",
+  "AT": "#22876e",
+  "bajante": "#8a5a3c",
+  "interior": "#1c1612",
+  "teja": [
+   "#9a6a58",
+   "#8b5e4f",
+   "#a5735f",
+   "#7e5546",
+   "#b07f68",
+   "#93644f"
+  ],
+  "fuente": "mediana de cada pieza en la lámina (exterior2, cielo cubierto); teja: tono de la ortofoto PNOA con la luz de las fotos (la de exterior2 está a contraluz)"
+ },
+ "deducidas": {
+  "trasera": {
+   "deducido": true,
+   "como": "paño ciego de mampostería generada con la paleta medida",
+   "razon": "ninguna foto de la cara NO; mejor ciego que una ventana inventada (el dormitorio de dos camas tiene una «ventana pequeña alta» en maria7–9: probablemente da a esta cara, sin saber dónde)"
+  },
+  "hastiales": {
+   "deducido": true,
+   "como": "medianeras de mampostería hasta el faldón; los vecinos (Mundo) las tapan",
+   "razon": "caras pegadas a las casas de al lado"
+  },
+  "tejado": {
+   "deducido": true,
+   "como": "dos aguas al 30 %, cumbrera en f = −5,0, alero de atrás con el mismo vuelo",
+   "razon": "ortofoto (cumbrera) y fotos (alero de delante)"
+  }
+ }
+}

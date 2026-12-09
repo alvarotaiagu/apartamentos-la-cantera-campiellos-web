@@ -1,0 +1,718 @@
+{
+ "generado": "2026-12-09",
+ "nota": "Fotos de su web (2009, 640 × 480; las «cabecera», 680 × 510). Nunca se amplía: cada ancho servido ≤ el del original, y en pantalla tampoco pasan de su ancho. Hay que pedir los originales o fotos nuevas.",
+ "galeria": [
+  {
+   "nombre": "maria-1",
+   "apto": "maria",
+   "estancia": "baja",
+   "origen": "apartamentos-maria1",
+   "alt": "María, planta baja: la estufa de leña de hierro, la mesa de comedor y, al fondo, la cocina de madera clara; paredes naranjas y suelo de barro",
+   "ancho": 640,
+   "alto": 480,
+   "anchos": [
+    {
+     "w": 320,
+     "h": 240
+    },
+    {
+     "w": 640,
+     "h": 480
+    }
+   ],
+   "nitidez": 0.71,
+   "fuente": "ref/origen/web/apartamentos-maria1.jpg"
+  },
+  {
+   "nombre": "maria-2",
+   "apto": "maria",
+   "estancia": "baja",
+   "origen": "apartamentos-maria2",
+   "alt": "María: la mesa de comedor, el sofá-cama y la escalera de madera que sube a los dormitorios",
+   "ancho": 640,
+   "alto": 480,
+   "anchos": [
+    {
+     "w": 320,
+     "h": 240
+    },
+    {
+     "w": 640,
+     "h": 480
+    }
+   ],
+   "nitidez": 0.68,
+   "fuente": "ref/origen/web/apartamentos-maria2.jpg"
+  },
+  {
+   "nombre": "maria-4",
+   "apto": "maria",
+   "estancia": "baja",
+   "origen": "apartamentos-maria4",
+   "alt": "María: la cocina en L, con microondas, frigorífico y horno, y la mesa con un tapete",
+   "ancho": 640,
+   "alto": 480,
+   "anchos": [
+    {
+     "w": 320,
+     "h": 240
+    },
+    {
+     "w": 640,
+     "h": 480
+    }
+   ],
+   "nitidez": 0.68,
+   "fuente": "ref/origen/web/apartamentos-maria4.jpg"
+  },
+  {
+   "nombre": "maria-5",
+   "apto": "maria",
+   "estancia": "baja",
+   "origen": "apartamentos-maria5",
+   "alt": "María: el salón con el sofá-cama, la mesa y, al fondo, la puerta de la calle y la ventana",
+   "ancho": 640,
+   "alto": 480,
+   "anchos": [
+    {
+     "w": 320,
+     "h": 240
+    },
+    {
+     "w": 640,
+     "h": 480
+    }
+   ],
+   "nitidez": 0.71,
+   "fuente": "ref/origen/web/apartamentos-maria5.jpg"
+  },
+  {
+   "nombre": "maria-3",
+   "apto": "maria",
+   "estancia": "baja",
+   "origen": "apartamentos-maria3",
+   "alt": "María: la escalera de madera con balaustres torneados",
+   "ancho": 640,
+   "alto": 480,
+   "anchos": [
+    {
+     "w": 320,
+     "h": 240
+    },
+    {
+     "w": 640,
+     "h": 480
+    }
+   ],
+   "nitidez": 0.59,
+   "fuente": "ref/origen/web/apartamentos-maria3.jpg"
+  },
+  {
+   "nombre": "maria-6",
+   "apto": "maria",
+   "estancia": "baja",
+   "origen": "apartamentos-maria6",
+   "alt": "María: bajo la escalera, una cómoda tallada y un baúl de mimbre",
+   "ancho": 640,
+   "alto": 480,
+   "anchos": [
+    {
+     "w": 320,
+     "h": 240
+    },
+    {
+     "w": 640,
+     "h": 480
+    }
+   ],
+   "nitidez": 0.77,
+   "fuente": "ref/origen/web/apartamentos-maria6.jpg"
+  },
+  {
+   "nombre": "maria-12",
+   "apto": "maria",
+   "estancia": "matrimonio",
+   "origen": "apartamentos-maria12",
+   "alt": "María, dormitorio de matrimonio: la galería acristalada de madera, con visillos, junto a la cama de colcha de rayas naranjas",
+   "ancho": 640,
+   "alto": 480,
+   "anchos": [
+    {
+     "w": 320,
+     "h": 240
+    },
+    {
+     "w": 640,
+     "h": 480
+    }
+   ],
+   "nitidez": 0.58,
+   "fuente": "ref/origen/web/apartamentos-maria12.jpg"
+  },
+  {
+   "nombre": "maria-10",
+   "apto": "maria",
+   "estancia": "matrimonio",
+   "origen": "apartamentos-maria10",
+   "alt": "María, dormitorio de matrimonio: cama con cabecero de madera y colcha de rayas, mesilla y alfombra de colores",
+   "ancho": 640,
+   "alto": 480,
+   "anchos": [
+    {
+     "w": 320,
+     "h": 240
+    },
+    {
+     "w": 640,
+     "h": 480
+    }
+   ],
+   "nitidez": 0.71,
+   "fuente": "ref/origen/web/apartamentos-maria10.jpg"
+  },
+  {
+   "nombre": "maria-11",
+   "apto": "maria",
+   "estancia": "matrimonio",
+   "origen": "apartamentos-maria11",
+   "alt": "María, dormitorio de matrimonio: el armario empotrado de madera oscura y la puerta al rellano",
+   "ancho": 640,
+   "alto": 480,
+   "anchos": [
+    {
+     "w": 320,
+     "h": 240
+    },
+    {
+     "w": 640,
+     "h": 480
+    }
+   ],
+   "nitidez": 0.71,
+   "fuente": "ref/origen/web/apartamentos-maria11.jpg"
+  },
+  {
+   "nombre": "maria-7",
+   "apto": "maria",
+   "estancia": "dos-camas",
+   "origen": "apartamentos-maria7",
+   "alt": "María, dormitorio de dos camas: paredes azules, dos camas con cabecero de forja y un radiador bajo la ventana",
+   "ancho": 640,
+   "alto": 480,
+   "anchos": [
+    {
+     "w": 320,
+     "h": 240
+    },
+    {
+     "w": 640,
+     "h": 480
+    }
+   ],
+   "nitidez": 0.66,
+   "fuente": "ref/origen/web/apartamentos-maria7.jpg"
+  },
+  {
+   "nombre": "maria-8",
+   "apto": "maria",
+   "estancia": "dos-camas",
+   "origen": "apartamentos-maria8",
+   "alt": "María, dormitorio de dos camas: las dos camas juntas, con colchas azules y una lámpara en la mesilla",
+   "ancho": 640,
+   "alto": 480,
+   "anchos": [
+    {
+     "w": 320,
+     "h": 240
+    },
+    {
+     "w": 640,
+     "h": 480
+    }
+   ],
+   "nitidez": 0.66,
+   "fuente": "ref/origen/web/apartamentos-maria8.jpg"
+  },
+  {
+   "nombre": "maria-9",
+   "apto": "maria",
+   "estancia": "dos-camas",
+   "origen": "apartamentos-maria9",
+   "alt": "María, dormitorio de dos camas: la puerta al rellano y la barandilla de la escalera",
+   "ancho": 640,
+   "alto": 480,
+   "anchos": [
+    {
+     "w": 320,
+     "h": 240
+    },
+    {
+     "w": 640,
+     "h": 480
+    }
+   ],
+   "nitidez": 0.62,
+   "fuente": "ref/origen/web/apartamentos-maria9.jpg"
+  },
+  {
+   "nombre": "maria-13",
+   "apto": "maria",
+   "estancia": "bano",
+   "origen": "apartamentos-maria13",
+   "alt": "María, baño: alicatado ocre y azul, lavabo con mueble de madera y espejo",
+   "ancho": 640,
+   "alto": 480,
+   "anchos": [
+    {
+     "w": 320,
+     "h": 240
+    },
+    {
+     "w": 640,
+     "h": 480
+    }
+   ],
+   "nitidez": 0.66,
+   "fuente": "ref/origen/web/apartamentos-maria13.jpg"
+  },
+  {
+   "nombre": "maria-14",
+   "apto": "maria",
+   "estancia": "bano",
+   "origen": "apartamentos-maria14",
+   "alt": "María, baño: la ducha con mampara junto al inodoro",
+   "ancho": 640,
+   "alto": 480,
+   "anchos": [
+    {
+     "w": 320,
+     "h": 240
+    },
+    {
+     "w": 640,
+     "h": 480
+    }
+   ],
+   "nitidez": 0.68,
+   "fuente": "ref/origen/web/apartamentos-maria14.jpg"
+  },
+  {
+   "nombre": "esperanza-1",
+   "apto": "esperanza",
+   "estancia": "baja",
+   "origen": "apartamentos-esperanza1",
+   "alt": "Esperanza, planta baja: el salón y el comedor, con suelo de barro y paredes amarillo claro; al fondo, la cocina",
+   "ancho": 640,
+   "alto": 480,
+   "anchos": [
+    {
+     "w": 320,
+     "h": 240
+    },
+    {
+     "w": 640,
+     "h": 480
+    }
+   ],
+   "nitidez": 0.72,
+   "fuente": "ref/origen/web/apartamentos-esperanza1.jpg"
+  },
+  {
+   "nombre": "esperanza-2",
+   "apto": "esperanza",
+   "estancia": "baja",
+   "origen": "apartamentos-esperanza2",
+   "alt": "Esperanza: el comedor, la estufa de leña de hierro y, al fondo, la escalera de madera",
+   "ancho": 640,
+   "alto": 480,
+   "anchos": [
+    {
+     "w": 320,
+     "h": 240
+    },
+    {
+     "w": 640,
+     "h": 480
+    }
+   ],
+   "nitidez": 0.7,
+   "fuente": "ref/origen/web/apartamentos-esperanza2.jpg"
+  },
+  {
+   "nombre": "esperanza-3",
+   "apto": "esperanza",
+   "estancia": "baja",
+   "origen": "apartamentos-esperanza3",
+   "alt": "Esperanza: la cocina de madera clara con horno, microondas y frigorífico, y la mesa de comedor",
+   "ancho": 640,
+   "alto": 480,
+   "anchos": [
+    {
+     "w": 320,
+     "h": 240
+    },
+    {
+     "w": 640,
+     "h": 480
+    }
+   ],
+   "nitidez": 0.7,
+   "fuente": "ref/origen/web/apartamentos-esperanza3.jpg"
+  },
+  {
+   "nombre": "esperanza-4",
+   "apto": "esperanza",
+   "estancia": "baja",
+   "origen": "apartamentos-esperanza4",
+   "alt": "Esperanza: la cocina en L y la mesa con un tapete",
+   "ancho": 640,
+   "alto": 480,
+   "anchos": [
+    {
+     "w": 320,
+     "h": 240
+    },
+    {
+     "w": 640,
+     "h": 480
+    }
+   ],
+   "nitidez": 0.63,
+   "fuente": "ref/origen/web/apartamentos-esperanza4.jpg"
+  },
+  {
+   "nombre": "esperanza-5",
+   "apto": "esperanza",
+   "estancia": "baja",
+   "origen": "apartamentos-esperanza5",
+   "alt": "Esperanza: la mesa de comedor, el sofá-cama y, al fondo, la ventana y la puerta de la calle",
+   "ancho": 640,
+   "alto": 480,
+   "anchos": [
+    {
+     "w": 320,
+     "h": 240
+    },
+    {
+     "w": 640,
+     "h": 480
+    }
+   ],
+   "nitidez": 0.68,
+   "fuente": "ref/origen/web/apartamentos-esperanza5.jpg"
+  },
+  {
+   "nombre": "esperanza-7",
+   "apto": "esperanza",
+   "estancia": "matrimonio",
+   "origen": "apartamentos-esperanza7",
+   "alt": "Esperanza, dormitorio de matrimonio: colcha de patchwork, cómoda de madera y la galería a un lado",
+   "ancho": 640,
+   "alto": 480,
+   "anchos": [
+    {
+     "w": 320,
+     "h": 240
+    },
+    {
+     "w": 640,
+     "h": 480
+    }
+   ],
+   "nitidez": 0.98,
+   "fuente": "ref/origen/web/apartamentos-esperanza7.jpg"
+  },
+  {
+   "nombre": "esperanza-8",
+   "apto": "esperanza",
+   "estancia": "matrimonio",
+   "origen": "apartamentos-esperanza8",
+   "alt": "Esperanza, dormitorio de matrimonio: la cama junto a la galería acristalada, con visillos",
+   "ancho": 640,
+   "alto": 480,
+   "anchos": [
+    {
+     "w": 320,
+     "h": 240
+    },
+    {
+     "w": 640,
+     "h": 480
+    }
+   ],
+   "nitidez": 0.71,
+   "fuente": "ref/origen/web/apartamentos-esperanza8.jpg"
+  },
+  {
+   "nombre": "esperanza-6",
+   "apto": "esperanza",
+   "estancia": "matrimonio",
+   "origen": "apartamentos-esperanza6",
+   "alt": "Esperanza, dormitorio de matrimonio: cama con cabecero de forja y colcha de patchwork, y dos lámparas de mesilla",
+   "ancho": 640,
+   "alto": 480,
+   "anchos": [
+    {
+     "w": 320,
+     "h": 240
+    },
+    {
+     "w": 640,
+     "h": 480
+    }
+   ],
+   "nitidez": 0.86,
+   "fuente": "ref/origen/web/apartamentos-esperanza6.jpg"
+  },
+  {
+   "nombre": "esperanza-9",
+   "apto": "esperanza",
+   "estancia": "dos-camas",
+   "origen": "apartamentos-esperanza9",
+   "alt": "Esperanza, dormitorio de dos camas: paredes verde lima, armario de pino y la puerta al rellano",
+   "ancho": 640,
+   "alto": 480,
+   "anchos": [
+    {
+     "w": 320,
+     "h": 240
+    },
+    {
+     "w": 640,
+     "h": 480
+    }
+   ],
+   "nitidez": 0.81,
+   "fuente": "ref/origen/web/apartamentos-esperanza9.jpg"
+  },
+  {
+   "nombre": "esperanza-10",
+   "apto": "esperanza",
+   "estancia": "dos-camas",
+   "origen": "apartamentos-esperanza10",
+   "alt": "Esperanza, dormitorio de dos camas: dos camas con cabecero de madera y colchas de rayas",
+   "ancho": 640,
+   "alto": 480,
+   "anchos": [
+    {
+     "w": 320,
+     "h": 240
+    },
+    {
+     "w": 640,
+     "h": 480
+    }
+   ],
+   "nitidez": 0.82,
+   "fuente": "ref/origen/web/apartamentos-esperanza10.jpg"
+  },
+  {
+   "nombre": "esperanza-11",
+   "apto": "esperanza",
+   "estancia": "dos-camas",
+   "origen": "apartamentos-esperanza11",
+   "alt": "Esperanza, dormitorio de dos camas: las dos camas de frente, con sus mesillas y apliques",
+   "ancho": 640,
+   "alto": 480,
+   "anchos": [
+    {
+     "w": 320,
+     "h": 240
+    },
+    {
+     "w": 640,
+     "h": 480
+    }
+   ],
+   "nitidez": 0.67,
+   "fuente": "ref/origen/web/apartamentos-esperanza11.jpg"
+  },
+  {
+   "nombre": "esperanza-12",
+   "apto": "esperanza",
+   "estancia": "bano",
+   "origen": "apartamentos-esperanza12",
+   "alt": "Esperanza, baño: alicatado rosa, lavabo con mueble de madera, bidé e inodoro",
+   "ancho": 640,
+   "alto": 480,
+   "anchos": [
+    {
+     "w": 320,
+     "h": 240
+    },
+    {
+     "w": 640,
+     "h": 480
+    }
+   ],
+   "nitidez": 0.63,
+   "fuente": "ref/origen/web/apartamentos-esperanza12.jpg"
+  },
+  {
+   "nombre": "fuera-fachada",
+   "apto": "fuera",
+   "estancia": "fuera",
+   "origen": "apartamentos-exterior1",
+   "alt": "La fachada: piedra, dos puertas de madera partidas y, arriba, las dos galerías acristaladas bajo el alero",
+   "ancho": 640,
+   "alto": 480,
+   "anchos": [
+    {
+     "w": 320,
+     "h": 240
+    },
+    {
+     "w": 640,
+     "h": 480
+    }
+   ],
+   "nitidez": 0.75,
+   "fuente": "ref/origen/web/apartamentos-exterior1.jpg"
+  },
+  {
+   "nombre": "fuera-horreo",
+   "apto": "fuera",
+   "estancia": "fuera",
+   "origen": "cabecera-03",
+   "alt": "La calleja delante de la casa, con el hórreo enfrente y la peña detrás",
+   "ancho": 680,
+   "alto": 510,
+   "anchos": [
+    {
+     "w": 340,
+     "h": 255
+    },
+    {
+     "w": 680,
+     "h": 510
+    }
+   ],
+   "nitidez": 0.67,
+   "fuente": "ref/origen/web/cabecera-03.jpg"
+  },
+  {
+   "nombre": "fuera-calleja",
+   "apto": "fuera",
+   "estancia": "fuera",
+   "origen": "cabecera-01",
+   "alt": "La casa en escorzo, con la calleja que sube y la hilera de casas de piedra y madera",
+   "ancho": 680,
+   "alto": 510,
+   "anchos": [
+    {
+     "w": 340,
+     "h": 255
+    },
+    {
+     "w": 680,
+     "h": 510
+    }
+   ],
+   "nitidez": 0.77,
+   "fuente": "ref/origen/web/cabecera-01.jpg"
+  },
+  {
+   "nombre": "fuera-vista",
+   "apto": "fuera",
+   "estancia": "fuera",
+   "origen": "cabecera-04",
+   "alt": "La vista desde la casa: tejados, una valla de madera y el valle con los montes al fondo",
+   "ancho": 680,
+   "alto": 510,
+   "anchos": [
+    {
+     "w": 340,
+     "h": 255
+    },
+    {
+     "w": 680,
+     "h": 510
+    }
+   ],
+   "nitidez": 0.92,
+   "fuente": "ref/origen/web/cabecera-04.jpg"
+  },
+  {
+   "nombre": "fuera-rioseco",
+   "apto": "fuera",
+   "estancia": "fuera",
+   "origen": "apartamentos-exterior5",
+   "alt": "Rioseco y el embalse, abajo, entre prados y castaños",
+   "ancho": 640,
+   "alto": 480,
+   "anchos": [
+    {
+     "w": 320,
+     "h": 240
+    },
+    {
+     "w": 640,
+     "h": 480
+    }
+   ],
+   "nitidez": 0.97,
+   "fuente": "ref/origen/web/apartamentos-exterior5.jpg"
+  },
+  {
+   "nombre": "fuera-panera",
+   "apto": "fuera",
+   "estancia": "fuera",
+   "origen": "apartamentos-exterior7",
+   "alt": "Un hórreo de piedra y madera del pueblo, con el valle y las montañas detrás",
+   "ancho": 640,
+   "alto": 480,
+   "anchos": [
+    {
+     "w": 320,
+     "h": 240
+    },
+    {
+     "w": 640,
+     "h": 480
+    }
+   ],
+   "nitidez": 0.84,
+   "fuente": "ref/origen/web/apartamentos-exterior7.jpg"
+  },
+  {
+   "nombre": "fuera-ladera",
+   "apto": "fuera",
+   "estancia": "fuera",
+   "origen": "apartamentos-exterior9",
+   "alt": "Casas de la ladera entre prados, bajo los montes de Redes",
+   "ancho": 640,
+   "alto": 480,
+   "anchos": [
+    {
+     "w": 320,
+     "h": 240
+    },
+    {
+     "w": 640,
+     "h": 480
+    }
+   ],
+   "nitidez": 0.79,
+   "fuente": "ref/origen/web/apartamentos-exterior9.jpg"
+  }
+ ],
+ "fachada": {
+  "nombre": "fachada",
+  "origen": "apartamentos-exterior2",
+  "alt": "",
+  "ancho": 640,
+  "alto": 480,
+  "anchos": [
+   {
+    "w": 320,
+    "h": 240
+   },
+   {
+    "w": 640,
+    "h": 480
+   }
+  ],
+  "nitidez": 0.73,
+  "fuente": "ref/origen/web/apartamentos-exterior2.jpg"
+ }
+}
