@@ -37,6 +37,9 @@
   A.estado.apto = A.estado.apto || 'maria';
   function medirPuntos() {
     const vh = altoVista;
+    // un bloque fijado más alto que la pantalla (el entorno en el móvil) no se fija arriba, que lo cortaría:
+    // baja entero y se queda con su pie en el borde de abajo (top negativo). Si cabe, top 0, como siempre.
+    $$('.pegado').forEach(p => { p.style.top = Math.min(0, vh - p.offsetHeight) + 'px'; });
     puntos = $$('[data-parada]').map(el => {
       let y;
       if (el.dataset.en != null) {
@@ -74,6 +77,32 @@
     const tapa = enMedio.some(h => { const r = h.getBoundingClientRect(); return r.left < anchoVista * .25 && r.right > anchoVista * .75; });
     raiz.dataset.zona = tapa ? 'hoja' : enMedio.length ? 'lado' : 'mundo';
     cabecera.classList.toggle('fija', scrollY > 40);
+    for (const f of fijos) f.classList.toggle('apartado', tapaContenido(f));
+  }
+  /* lo fijo que flota sobre el recorrido (la hora y «Explorar el valle») se aparta cuando pasa contenido por debajo:
+     en el móvil tapaban textos, el pie de la foto, las pestañas de estancias y el calendario */
+  const fijos = ['#hora', '#explorar'].map(s => $(s)).filter(Boolean);
+  // «Explorar el valle» sale cuando arranca el 3D, sin scroll de por medio: mirar también al aparecer o cambiar de tamaño
+  const miraFijos = new ResizeObserver(() => { for (const f of fijos) f.classList.toggle('apartado', tapaContenido(f)); });
+  fijos.forEach(f => miraFijos.observe(f));
+  const PROPIOS = '.hora, .explorar';   // lo demás que flota (cabecera, aviso de cookies…) no está en main ni en el pie: no cuenta
+  const SIN_FONDO = 'rgba(0, 0, 0, 0)';
+  function esContenido(e) {
+    if (!e || e === raiz || e === document.body || !e.closest('main, .pie')) return false;
+    if (e.matches('img, picture, svg, video, iframe, button, input, select, textarea, a, h1, h2, h3, h4, p, li, dt, dd, blockquote, figcaption, label, address')) return true;
+    const s = getComputedStyle(e);
+    if (s.backgroundColor !== SIN_FONDO || s.backgroundImage !== 'none') return true;   // las hojas, la ficha, el motor
+    return [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+  }
+  function tapaContenido(f) {
+    const r = f.getBoundingClientRect();
+    if (!r.width || !r.height) return false;
+    for (const x of [r.left + 6, (r.left + r.right) / 2, r.right - 6]) {
+      for (const y of [r.top + 3, (r.top + r.bottom) / 2, r.bottom - 3]) {
+        if (esContenido(document.elementsFromPoint(x, y).find(e => !e.closest(PROPIOS)))) return true;
+      }
+    }
+    return false;
   }
   let pendiente = false;
   addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(() => { pendiente = false; recorrido(false); }); } }, { passive: true });

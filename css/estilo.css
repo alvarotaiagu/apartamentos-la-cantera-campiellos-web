@@ -251,6 +251,12 @@ html.explorando main, html.explorando .pie, html.explorando .hora, html.exploran
 }
 .hora:empty, .hora:not(:has(span:not(:empty))) { display: none; }
 .hora-hora { font-weight: 700; }
+.hora span { white-space: nowrap; }   /* en 320 px partía «10 de / diciembre»: mejor que baje el trozo entero */
+.hora { flex-wrap: wrap; row-gap: .15rem; max-width: calc(100vw - 2 * var(--margen)); }
+/* la hora y «Explorar el valle» se apartan cuando pasa contenido por debajo (main.js, .apartado) */
+.hora, .explorar { transition: opacity .25s; }
+.hora.apartado, .explorar.apartado { opacity: 0; pointer-events: none; }
+.explorar.apartado:focus-within { opacity: 1; pointer-events: auto; }
 .hora span:not(:empty) + span:not(:empty)::before { content: '·'; margin-right: .7rem; opacity: .6; }
 html[data-zona="hoja"] .hora, html[data-zona="lado"] .hora { opacity: 0; transition: opacity .3s; }
 
@@ -303,9 +309,11 @@ main { position: relative; z-index: 2; overflow-x: clip; }   /* clip, no hidden:
 .tramos dd small, .cifra dd small { font-size: .42em; font-weight: 600; letter-spacing: 0; margin-left: .15em; }
 
 /* 1→2 · la casa · 4 · el entorno: bloques fijados mientras la cámara se mueve */
-.parada--casa { height: 280svh; }
-.parada--entorno { height: 240svh; }
-.pegado { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; padding: 5rem var(--margen) 4rem; }
+/* min-height, no height: en el móvil el texto del entorno no cabe en una pantalla; si pasa, main.js le da top negativo
+   (baja entero y se fija con su pie abajo) en vez de desbordarse hacia arriba sobre la hoja de antes */
+.parada--casa { min-height: 280svh; }
+.parada--entorno { min-height: 240svh; }
+.pegado { position: sticky; top: 0; min-height: 100svh; display: flex; align-items: center; padding: 5rem var(--margen) 4rem; }
 .parada--casa .bloque-texto { margin-right: auto; }
 .parada--entorno .bloque-texto { margin-left: auto; max-width: 31rem; }
 .cifras { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 1.2rem 2rem; margin: 1.6rem 0 1.2rem; }
@@ -431,6 +439,8 @@ html.con-movimiento .foto.puesta img { opacity: 1; }
   .estancias-indice a.es-actual { box-shadow: inset 0 -3px 0 var(--acento); }
   .fotos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fotos[data-n="1"] { grid-template-columns: minmax(0, 1fr); }
+  /* con un número impar de fotos, la última ocupa la fila entera (antes quedaba un paño vacío); nunca más de su ancho */
+  .fotos .foto:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: min(100%, 640px); }
 }
 
 /* 5 · servicios: hoja a un lado, la calleja al otro */
@@ -520,7 +530,7 @@ html.con-movimiento .foto.puesta img { opacity: 1; }
 .cal-leyenda { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .82rem; color: var(--tinta-suave); margin: .6rem 0 0; }
 .motor-pie { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .9rem 1rem; margin-top: 1rem; }
 .motor-personas { font-size: .95rem; font-weight: 500; }
-.motor-pie select { justify-self: end; font: inherit; padding: .5rem .7rem; border: 1px solid var(--tinta-suave); background: #f7f8f7; color: var(--tinta); min-width: 11rem; }
+.motor-pie select { justify-self: end; font: inherit; padding: .5rem .7rem; border: 1px solid var(--tinta-suave); background: #f7f8f7; color: var(--tinta); min-width: min(11rem, 100%); max-width: 100%; }   /* sin max-width, en el móvil se salía hacia la izquierda y tapaba «Personas» */
 .motor-tarifa { grid-column: 1 / -1; margin: 0; padding: .6rem .8rem .7rem; border: 1px solid var(--linea); display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; }
 .motor-tarifa legend { padding: 0 .3rem; font-size: .85rem; font-weight: 500; color: var(--tinta-suave); }
 .motor-tarifa label { display: inline-flex; gap: .45rem; align-items: center; font-size: .95rem; cursor: pointer; }
@@ -614,7 +624,14 @@ html[data-zona="hoja"] .diario, html[data-zona="lado"] .diario, html.explorando 
   .llegada-frase { margin-top: 70svh; padding: 30svh 0 38svh; }
   .hora { left: var(--margen); right: auto; bottom: auto; top: calc(var(--cab) + .4rem); font-size: .74rem; }
   .mundo-cargando { left: var(--margen); right: auto; bottom: auto; top: calc(var(--cab) + 2.7rem); font-size: .74rem; }
-  .bloque-texto::before { inset: -14% -30%; }
+  /* en el móvil el texto va encima de la casa (de noche, con las galerías encendidas): velo más oscuro y sombra más corta */
+  .bloque-texto { text-shadow: 0 1px 3px rgb(15 20 27 / .85), 0 1px 18px rgb(15 20 27 / .6); }
+  .bloque-texto::before { inset: -14% -30%; background: radial-gradient(closest-side, rgb(15 20 27 / .84), rgb(15 20 27 / .62) 60%, rgb(15 20 27 / 0)); }
+  .pie-dentro { position: relative; isolation: isolate; text-shadow: 0 1px 3px rgb(15 20 27 / .85), 0 1px 18px rgb(15 20 27 / .6); }
+  .pie-dentro::before {
+    content: ''; position: absolute; z-index: -1; inset: -12% -30% -4%; pointer-events: none;
+    background: radial-gradient(closest-side, rgb(15 20 27 / .84), rgb(15 20 27 / .62) 60%, rgb(15 20 27 / 0));
+  }
   .foto-pie-caja { top: calc(100svh - 9rem); }
   .marca-pre { display: none; }
   .apto-lado { font-size: .76rem; }
