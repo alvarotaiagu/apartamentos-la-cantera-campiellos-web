@@ -21,6 +21,7 @@
 [hidden] { display: none !important; }
 
 :root {
+  --h1: 1svh;                                /* 1 % del alto: el script de index.html lo pone en px y quieto (barras del iPhone) */
   --noche: #151b23;
   --noche-2: #222a34;
   --claro: #eef0ef;
@@ -288,8 +289,8 @@ main { position: relative; z-index: 2; overflow-x: clip; }   /* clip, no hidden:
 /* 0 · portada: el nombre en la columna izquierda, abajo; la casa, a la derecha (la encuadra Mundo) */
 .parada--llegada { padding: 0 var(--margen); }
 .llegada-entrada {
-  min-height: 100svh; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end;
-  padding: 7rem 0 clamp(3rem, 10svh, 6.5rem); max-width: min(36rem, 40vw); position: relative; isolation: isolate;
+  min-height: calc(100 * var(--h1)); display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end;
+  padding: 7rem 0 clamp(3rem, calc(10 * var(--h1)), 6.5rem); max-width: min(36rem, 40vw); position: relative; isolation: isolate;
 }
 .llegada-entrada::before {
   content: ''; position: absolute; z-index: -1; left: -60%; right: -25%; bottom: -8%; height: 80%; pointer-events: none;
@@ -301,7 +302,7 @@ main { position: relative; z-index: 2; overflow-x: clip; }   /* clip, no hidden:
 .hero-c { display: block; font-size: clamp(3.4rem, 7.2vw, 7rem); font-weight: 700; letter-spacing: -.045em; padding-bottom: .06em; }
 .entradilla { font-size: clamp(1.08rem, 1.5vw, 1.25rem); max-width: 26rem; color: #f2f3f2; margin-bottom: 1.6rem; text-shadow: 0 1px 16px rgb(15 20 27 / .6); }
 /* 1 · cómo llegar. El margen de arriba es el vuelo de la portada a la toma alta: sin él, la cámara corre demasiado */
-.llegada-frase { margin: 80svh auto 0 0; padding: 32svh 0 40svh; max-width: 32rem; }
+.llegada-frase { margin: calc(80 * var(--h1)) auto 0 0; padding: calc(32 * var(--h1)) 0 calc(40 * var(--h1)); max-width: 32rem; }
 .tramos { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: .8rem 2.2rem; margin: 1.6rem 0 0; }
 .tramos div { display: grid; align-content: start; }
 .tramos dt { order: 2; font-size: .84rem; color: var(--claro-suave); max-width: 9rem; line-height: 1.35; margin-top: .3rem; }
@@ -311,9 +312,9 @@ main { position: relative; z-index: 2; overflow-x: clip; }   /* clip, no hidden:
 /* 1→2 · la casa · 4 · el entorno: bloques fijados mientras la cámara se mueve */
 /* min-height, no height: en el móvil el texto del entorno no cabe en una pantalla; si pasa, main.js le da top negativo
    (baja entero y se fija con su pie abajo) en vez de desbordarse hacia arriba sobre la hoja de antes */
-.parada--casa { min-height: 280svh; }
-.parada--entorno { min-height: 240svh; }
-.pegado { position: sticky; top: 0; min-height: 100svh; display: flex; align-items: center; padding: 5rem var(--margen) 4rem; }
+.parada--casa { min-height: calc(280 * var(--h1)); }
+.parada--entorno { min-height: calc(240 * var(--h1)); }
+.pegado { position: sticky; top: 0; min-height: calc(100 * var(--h1)); display: flex; align-items: center; padding: 5rem var(--margen) 4rem; }
 .parada--casa .bloque-texto { margin-right: auto; }
 .parada--entorno .bloque-texto { margin-left: auto; max-width: 31rem; }
 .cifras { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 1.2rem 2rem; margin: 1.6rem 0 1.2rem; }
@@ -329,8 +330,8 @@ main { position: relative; z-index: 2; overflow-x: clip; }   /* clip, no hidden:
 .fachada-tanda.puesta { opacity: 1; transform: none; }
 
 /* 2 · la foto: el mundo se queda quieto en la cámara de la foto; abajo, el pie */
-.parada--foto { height: 170svh; }
-.foto-pie-caja { position: sticky; top: calc(100svh - 7.5rem); padding: 0 var(--margen); display: flex; justify-content: center; }
+.parada--foto { height: calc(170 * var(--h1)); }
+.foto-pie-caja { position: sticky; top: calc(100 * var(--h1) - 7.5rem); padding: 0 var(--margen); display: flex; justify-content: center; }
 .foto-pie {
   margin: 0; max-width: 40rem; padding: .8rem 1.1rem; text-align: center; font-size: 1rem;
   background: rgb(21 27 35 / .74); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
@@ -366,7 +367,7 @@ main { position: relative; z-index: 2; overflow-x: clip; }   /* clip, no hidden:
     linear-gradient(var(--madera), var(--madera)) 0 9px / 100% 3px no-repeat,
     repeating-linear-gradient(90deg, var(--madera-oscura) 0 11px, transparent 11px 52px) 0 12px / 100% 14px no-repeat;
 }
-.parada--apartamentos { margin-top: 26svh; }
+.parada--apartamentos { margin-top: calc(26 * var(--h1)); }
 .hoja-cabeza { max-width: 50rem; margin-bottom: 2rem; position: relative; }
 .hoja-entradilla { font-size: clamp(1.1rem, 1.6vw, 1.27rem); max-width: 42rem; }
 .por-confirmar { font-size: .92rem; color: var(--tinta-suave); }
@@ -444,7 +445,7 @@ html.con-movimiento .foto.puesta img { opacity: 1; }
 }
 
 /* 5 · servicios: hoja a un lado, la calleja al otro */
-.parada--servicios { padding-top: 70svh; }
+.parada--servicios { padding-top: calc(70 * var(--h1)); }
 .hoja--lado .hoja-dentro { max-width: 52rem; margin-left: auto; }
 /* la ficha como una galería: paños grandes (cifras), la fila de paños pequeños en tres pares (servicios) y el antepecho */
 .ficha { background: var(--madera); padding: 5px; display: grid; gap: 5px; margin-bottom: 2.2rem; }
@@ -476,7 +477,7 @@ html.con-movimiento .foto.puesta img { opacity: 1; }
 }
 
 /* 5→6 · opiniones, en la calleja por la tarde */
-.parada--opiniones { padding: 48svh var(--margen) 20svh; }
+.parada--opiniones { padding: calc(48 * var(--h1)) var(--margen) calc(20 * var(--h1)); }
 .opiniones-dentro { max-width: 40rem; }
 .cita { margin: 0 0 1.8rem; }
 .cita blockquote { margin: 0; }
@@ -487,7 +488,7 @@ html.con-movimiento .foto.puesta img { opacity: 1; }
 .enlace-fuera .ico { width: 1em; height: 1em; }
 
 /* 6 · reservar, de noche */
-.parada--reservar { padding: 40svh var(--margen) 10svh; }
+.parada--reservar { padding: calc(40 * var(--h1)) var(--margen) calc(10 * var(--h1)); }
 .reservar-dentro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 32rem); gap: clamp(2rem, 5vw, 5rem); align-items: start; max-width: 76rem; margin: 0 auto; }
 .contacto { font-style: normal; display: grid; gap: .45rem; margin: 1.4rem 0; }
 .contacto a, .contacto-linea { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; }
@@ -547,7 +548,7 @@ html.con-movimiento .foto.puesta img { opacity: 1; }
 @media (max-width: 920px) { .reservar-dentro { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- pie: de noche, las dos galerías encendidas ---------- */
-.pie { position: relative; z-index: 2; padding: 38svh var(--margen) 2.4rem; overflow-x: clip; }
+.pie { position: relative; z-index: 2; padding: calc(38 * var(--h1)) var(--margen) 2.4rem; overflow-x: clip; }
 .pie-dentro { max-width: 76rem; margin: 0 auto; }
 .pie-cierre { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 2rem 3rem; margin-bottom: 2.6rem; }
 .pie-frase { font-size: clamp(2.4rem, 5.6vw, 4.8rem); font-weight: 700; letter-spacing: -.04em; line-height: .95; max-width: 11em; margin: 0; text-shadow: 0 2px 30px rgb(15 20 27 / .6); }
@@ -616,12 +617,12 @@ html[data-zona="hoja"] .diario, html[data-zona="lado"] .diario, html.explorando 
 @media (max-width: 760px) {
   .pegado { align-items: flex-end; padding-bottom: 5rem; }
   .parada--entorno .bloque-texto, .parada--casa .bloque-texto { margin: 0; max-width: none; }
-  .llegada-entrada { max-width: none; padding-bottom: clamp(2.5rem, 8svh, 4rem); }
+  .llegada-entrada { max-width: none; padding-bottom: clamp(2.5rem, calc(8 * var(--h1)), 4rem); }
   .tramos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem 1rem; }
   .tramos dd { font-size: 2rem; }
   .cifras { grid-template-columns: repeat(2, auto); gap: .9rem 1.6rem; margin: 1.1rem 0 .8rem; }
   .cifra dd { font-size: 2.2rem; }
-  .llegada-frase { margin-top: 70svh; padding: 30svh 0 38svh; }
+  .llegada-frase { margin-top: calc(70 * var(--h1)); padding: calc(30 * var(--h1)) 0 calc(38 * var(--h1)); }
   .hora { left: var(--margen); right: auto; bottom: auto; top: calc(var(--cab) + .4rem); font-size: .74rem; }
   .mundo-cargando { left: var(--margen); right: auto; bottom: auto; top: calc(var(--cab) + 2.7rem); font-size: .74rem; }
   /* en el móvil el texto va encima de la casa (de noche, con las galerías encendidas): velo más oscuro y sombra más corta */
@@ -632,7 +633,7 @@ html[data-zona="hoja"] .diario, html[data-zona="lado"] .diario, html.explorando 
     content: ''; position: absolute; z-index: -1; inset: -12% -30% -4%; pointer-events: none;
     background: radial-gradient(closest-side, rgb(15 20 27 / .84), rgb(15 20 27 / .62) 60%, rgb(15 20 27 / 0));
   }
-  .foto-pie-caja { top: calc(100svh - 9rem); }
+  .foto-pie-caja { top: calc(100 * var(--h1) - 9rem); }
   .marca-pre { display: none; }
   .apto-lado { font-size: .76rem; }
 }

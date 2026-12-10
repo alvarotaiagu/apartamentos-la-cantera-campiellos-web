@@ -24,13 +24,17 @@
 <link rel="manifest" href="manifest.json">
 <link rel="preload" href="fuentes/familjen-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/fuentes.css?v=1">
-<link rel="stylesheet" href="css/estilo.css?v=3">
+<link rel="stylesheet" href="css/estilo.css?v=4">
 <link rel="stylesheet" href="css/dentro.css?v=1">
 <script>
   /* Bloqueante y corto: estado antes del primer pintado. */
   (function () {
     var h = document.documentElement, q = new URLSearchParams(location.search);
     h.classList.remove('sin-js'); h.classList.add('js');
+    // 1 % del alto de la pantalla, en px y quieto (main.js lo rehace solo al girar o con un cambio grande): las alturas del
+    // recorrido no van en svh porque Chrome en el iPhone cambia svh al esconder y sacar sus barras, y todo lo de arriba
+    // crecía o encogía a la vez: la página daba un tirón al revés cada vez que se cambiaba de sentido
+    h.style.setProperty('--h1', (innerHeight / 100).toFixed(2) + 'px');
     // recargar a media página con el mundo fijo: siempre desde arriba (salvo #ancla)
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     if (!location.hash) window.scrollTo(0, 0);
@@ -522,7 +526,7 @@
 <!-- /ICONOS -->
 
 <script src="js/config.js?v=1"></script>
-<script src="js/main.js?v=2" defer></script>
+<script src="js/main.js?v=3" defer></script>
 <script src="js/reserva.js?v=1" defer></script>
 <script type="module" src="js/mundo/arranque.js?v=2"></script>
 <script type="module" src="js/dentro.js?v=2"></script>
