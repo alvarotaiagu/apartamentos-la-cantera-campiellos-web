@@ -661,6 +661,7 @@ async function montar(reducido) {
       if (apagado[ap] !== antes || !cuadro.hecho) for (const m of deApto[ap]) m.color.copy(m.userData.base).lerp(PAPEL, apagado[ap]);
     }
     cuadro.hecho = true;
+    const puestos = [];
     for (const e of estancias) {
       const objetivo = e === resaltada ? .35 : 0;
       if (e.brillo === undefined) { e.brillo = 0; e.mat.emissive = new THREE.Color('#b4683a'); }
@@ -670,9 +671,21 @@ async function montar(reducido) {
       if (e.boton.hidden) continue;
       proy.copy(e.ancla); plantas[e.planta].localToWorld(proy); proy.project(camara);
       const fuera = proy.z > 1 || Math.abs(proy.x) > 1.05 || Math.abs(proy.y) > 1.05;
-      e.boton.style.transform = `translate(${((proy.x + 1) / 2 * ancho).toFixed(1)}px, ${((1 - proy.y) / 2 * alto).toFixed(1)}px) translate(-50%, -50%)`;
-      e.boton.style.visibility = fuera ? 'hidden' : '';
+      if (!e.rw) { e.rw = e.boton.offsetWidth; e.rh = e.boton.offsetHeight; }   // el tamaño no cambia con el transform: se mide una vez
+      puestos.push({ e, x: (proy.x + 1) / 2 * ancho, y: (1 - proy.y) / 2 * alto, fuera });
     }
+    // en el móvil la casa es pequeña y dos rótulos pueden caer uno encima de otro («Cocina y comedor» tapaba «Escalera»):
+    // de arriba abajo, el que choca con uno ya puesto baja lo justo para quedar debajo
+    puestos.sort((a, b) => a.y - b.y);
+    puestos.forEach((p, i) => {
+      for (let j = 0; j < i; j++) {
+        const q = puestos[j];
+        if (q.fuera || p.fuera) continue;
+        if (Math.abs(p.x - q.x) < (p.e.rw + q.e.rw) / 2 + 4 && Math.abs(p.y - q.y) < (p.e.rh + q.e.rh) / 2 + 3) p.y = q.y + (p.e.rh + q.e.rh) / 2 + 3;
+      }
+      p.e.boton.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) translate(-50%, -50%)`;
+      p.e.boton.style.visibility = p.fuera ? 'hidden' : '';
+    });
     renderer.render(escena, camara);
     if (sigue) pedir();
   }
