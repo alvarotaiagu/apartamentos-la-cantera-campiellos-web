@@ -375,6 +375,7 @@
     // la barra del móvil (solo cambia el alto, poco): no se rehace nada
     if (innerWidth === anchoVista && Math.abs(innerHeight - altoVista) < 160) return;
     anchoVista = innerWidth; altoVista = innerHeight;
+    raiz.style.setProperty('--h1', (altoVista / 100).toFixed(2) + 'px');   // ver index.html: el alto, quieto con las barras
     medirPuntos();
   });
 })();
